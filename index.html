@@ -2,6 +2,29 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
+<!-- GitHub Pages: fallback to original public repository image if published asset cannot load. -->
+<script>
+(function () {
+  if (!/^(?:ductai26)\.github\.io$/i.test(location.hostname)) return;
+  var repoPath = '/Hoi-Ngo-Ants-House-2026-2027/ANH/';
+  var rawBase = 'https://raw.githubusercontent.com/DUCTAI26/Hoi-Ngo-Ants-House-2026-2027/main/ANH/';
+  document.addEventListener('error', function (event) {
+    var image = event.target;
+    if (!image || image.tagName !== 'IMG') return;
+    var src;
+    try { src = new URL(image.getAttribute('src') || '', document.baseURI); } catch (_) { return; }
+    if (src.origin !== location.origin || !src.pathname.startsWith(repoPath)) return;
+    var filename = src.pathname.slice(repoPath.length);
+    if (!filename || filename.indexOf('/') !== -1) return;
+    var next = rawBase + filename;
+    if (image.dataset.antsRawAttempt === next) return;
+    image.dataset.antsRawAttempt = next;
+    event.stopImmediatePropagation();
+    image.src = next;
+  }, true);
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hội Ngộ Ants House 2026 – 2027</title>
 <style>
