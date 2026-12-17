@@ -1803,6 +1803,41 @@ body.music-playing #thanks-sec .mb-art-halo{animation:thanksBoxGlow 3s ease-in-o
 }
 @media(max-width:520px){.invitation-letter-card .letter-seal .seal-brand{font-size:6.2px;}}
 </style>
+<style>
+/* Màn cào xong: gọn hơn, không ép chiều cao nếu màn hình quá thấp. */
+main.hero-gated > :not(.hero) { display:none !important; }
+html.intro-gated { overflow:hidden; }
+html.hero-gated, html.hero-gated body { overscroll-behavior-y:none; }
+.hero.scratch-completed { padding: clamp(24px, 4vh, 44px) 20px 22px; }
+.hero.scratch-completed .logo { margin-bottom:7px; }
+.hero.scratch-completed h1 { margin:8px 0 10px; font-size:clamp(2.5rem, 7.7vw, 4.8rem); }
+.hero.scratch-completed h1 span { margin-top:5px; }
+.hero.scratch-completed .scratch-intro { margin-top:12px; }
+.hero.scratch-completed .scratch-lead { margin-bottom:8px; font-size:.94rem; line-height:1.45; }
+.hero.scratch-completed .scratch-card { height:116px; }
+.hero.scratch-completed .scratch-reveal { padding:7px; gap:4px; }
+.hero.scratch-completed .scratch-soundmark.cassette-vintage { width:96px; margin:6px auto 0; }
+/* Hướng dẫn cào không cần xuất hiện khi lớp phủ đã được cào hết. */
+.hero.scratch-completed .scratch-instruction { display:none; }
+.hero.scratch-completed .hero-message { margin-top:10px; padding:15px 18px; }
+.hero.scratch-completed .hero-message p { font-size:clamp(.92rem, 2vw, 1.06rem); line-height:1.55; margin-bottom:12px; }
+.hero.scratch-completed #readInviteBtn { padding:12px 20px; font-size:.87rem; }
+@media(max-width:520px) {
+  .hero.scratch-completed { padding:58px 14px 16px; }
+  .hero.scratch-completed .eyebrow { font-size:.61rem; letter-spacing:.15em; }
+  .hero.scratch-completed .logo { font-size:.7rem; }
+  .hero.scratch-completed .scratch-lead { font-size:.86rem; }
+  .hero.scratch-completed .hero-message { padding:13px 14px; }
+  .hero.scratch-completed .hero-message p { line-height:1.5; }
+}
+@media(max-height:620px) {
+  .hero.scratch-completed h1 { font-size:clamp(2.15rem, 6.5vw, 3.5rem); }
+  .hero.scratch-completed .scratch-card { height:106px; }
+  .hero.scratch-completed .scratch-soundmark.cassette-vintage { width:82px; margin-top:4px; }
+  .hero.scratch-completed .hero-message { padding-block:11px; }
+  .hero.scratch-completed .hero-message p { margin-bottom:9px; }
+}
+</style>
 </head>
 <body>
 
@@ -1915,7 +1950,7 @@ body.music-playing #thanks-sec .mb-art-halo{animation:thanksBoxGlow 3s ease-in-o
   </div>
 </div>
 
-<main>
+<main class="hero-gated">
   <!-- HERO + TƯƠNG TÁC THẮP LỬA + THẺ CÀO -->
   <header class="hero">
 <div class="orbit ants-record-orbit" aria-hidden="true">
@@ -2655,6 +2690,8 @@ document.addEventListener('pointerdown', () => { if (musicRequested && !musicOn 
 const ScrollGuard = (() => {
   const locks = new Map();
   let maxY = null, lastTouchY = null;
+  const main = document.querySelector('main');
+  function heroGated() { return locks.has('intro') || locks.has('scratch') || locks.has('read'); }
   const hint = document.getElementById('scrollLockHint');
   const hintText = document.getElementById('scrollLockText');
   const scrollHint = document.querySelector('.scroll');
@@ -2665,7 +2702,7 @@ const ScrollGuard = (() => {
     gallery: 'Hãy lật đủ 6/6 ảnh kỷ niệm ở thanh tiến trình rồi mới cuộn tiếp được nhé.'
   };
   function enforce() {
-    if (maxY != null && window.scrollY > maxY + 1) {
+    if (!heroGated() && maxY != null && window.scrollY > maxY + 1) {
       window.scrollTo({ top: maxY, left: 0, behavior: 'instant' });
     }
   }
@@ -2686,14 +2723,21 @@ const ScrollGuard = (() => {
     }
     if (scrollHint) scrollHint.style.opacity = locked ? '0' : '';
   }
-  function recompute() { maxY = locks.size ? Math.min(...locks.values()) : null; syncHint(); enforce(); }
+  function recompute() {
+    const gated = heroGated();
+    main.classList.toggle('hero-gated', gated);
+    document.documentElement.classList.toggle('hero-gated', gated);
+    document.documentElement.classList.toggle('intro-gated', locks.has('intro'));
+    maxY = locks.size ? Math.min(...locks.values()) : null;
+    syncHint(); enforce();
+  }
   function add(key, y) { locks.set(key, Math.max(0, y)); recompute(); }
   function remove(key) { locks.delete(key); recompute(); }
   window.addEventListener('scroll', enforce, { passive: true });
   window.addEventListener('resize', recompute);
   document.addEventListener('touchstart', e => { lastTouchY = e.touches[0].clientY; }, { passive: true });
   document.addEventListener('touchmove', e => {
-    if (maxY == null || !e.target.closest) return;
+    if (heroGated() || maxY == null || !e.target.closest) return;
     if (e.target.closest('textarea, input, .wishes, .rsvp-preview, .rsvp-upload')) return;
     const ty = e.touches[0].clientY;
     const goingDown = lastTouchY != null && ty < lastTouchY - 4;
@@ -2701,7 +2745,7 @@ const ScrollGuard = (() => {
     lastTouchY = ty;
   }, { passive: false });
   document.addEventListener('wheel', e => {
-    if (maxY == null || !e.target.closest) return;
+    if (heroGated() || maxY == null || !e.target.closest) return;
     if (e.target.closest('textarea, input, .wishes, #rsvp')) return;
     if (e.deltaY > 0 && window.scrollY >= maxY - 3) {
       e.preventDefault();
@@ -2710,7 +2754,7 @@ const ScrollGuard = (() => {
   }, { passive: false });
   // Chặn phím cuộn và kéo phím điều hướng qua khỏi mốc khóa.
   document.addEventListener('keydown', e => {
-    if (maxY == null || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (heroGated() || maxY == null || e.altKey || e.ctrlKey || e.metaKey) return;
     const scrollKeys = ['ArrowDown', 'PageDown', ' ', 'End'];
     if (scrollKeys.includes(e.key) && window.scrollY >= maxY - 3 &&
         !e.target.closest('textarea, input, select, button, .wishes, #rsvp')) {
@@ -2825,6 +2869,7 @@ document.getElementById('readInviteBtn').addEventListener('click', () => {
   ensureMusic();
   fireworksVolley(10);
   ScrollGuard.remove('read');
+  ScrollReveal.refresh();
   document.getElementById('story').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 });
 
@@ -2851,7 +2896,6 @@ document.getElementById('readInviteBtn').addEventListener('click', () => {
           preBox.classList.add('done');
           scratchIntro.classList.add('active');
           initScratchCard();
-          ScrollGuard.remove('scratch');
           ScrollGuard.add('scratch', heroLockY());
         }, 550);
       }
@@ -2914,12 +2958,13 @@ function initScratchCard() {
       fireworksVolley(4, 0.25, 0.55);
       setTimeout(() => {
         canvas.remove();
+        document.querySelector('.hero').classList.add('scratch-completed');
         const msg = document.getElementById('heroMessage');
         msg.classList.add('show');
         msg.setAttribute('aria-hidden', 'false');
         // Vẫn khóa cuộn tới khi bấm nút ĐỌC THƯ MỜI CHI TIẾT
-        ScrollGuard.remove('scratch');
         ScrollGuard.add('read', heroLockY());
+        ScrollGuard.remove('scratch');
       }, 450);
     }
   }
@@ -3045,7 +3090,7 @@ function galleryLockY() {
   return Math.max(0, absoluteTop - window.innerHeight * 0.68);
 }
 function armGalleryGate() {
-  if (galleryGateArmed || openedCards.size >= memoryCards.length || !progressEl) return;
+  if (galleryGateArmed || openedCards.size >= memoryCards.length || !progressEl || !progressEl.getClientRects().length) return;
   const rect = progressEl.getBoundingClientRect();
   if (rect.top <= window.innerHeight * 0.82) {
     galleryGateArmed = true;
@@ -3344,7 +3389,12 @@ if (backBtn) backBtn.addEventListener('click', () => window.scrollTo({ top: 0, b
   const card = document.getElementById('eventMapCard');
   if (!card) return;
   const mapsUrl = 'https://www.google.com/maps/place/Angel+Coffee/@16.0669915,108.1883654,17z/data=!3m1!4b1!4m6!3m5!1s0x3142191be4a3dac7:0xb2b61fdd315bc4ed!8m2!3d16.0669915!4d108.1883654!16s%2Fg%2F11sshqddqk?entry=ttu';
-  const openMaps = () => window.open(mapsUrl, '_blank', 'noopener,noreferrer');
+  const openMaps = () => { saveMapReturn(); window.open(mapsUrl, '_blank', 'noopener,noreferrer'); };
+  // Nút Maps có href riêng; lưu trước khi trình duyệt mở ứng dụng ngoài.
+  card.addEventListener('click', e => {
+    const link = e.target.closest('a[href]');
+    if (link && link.href === mapsUrl) saveMapReturn();
+  }, true);
   card.addEventListener('click', e => { if (e.target.closest('a, button')) return; openMaps(); });
   card.addEventListener('keydown', e => { if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openMaps(); } });
 })();
@@ -3603,6 +3653,121 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) startCelebrationLoop();
 });
 startCelebrationLoop();
+
+// ===== QUAY LẠI THIỆP SAU KHI MỞ GOOGLE MAPS =====
+// Chỉ lưu tiến trình giao diện, không lưu thông tin đăng ký/thanh toán.
+const MAP_RETURN_KEY = 'ants-house-map-return-v1:' + location.pathname;
+const MAP_RETURN_TTL = 30 * 60 * 1000;
+function saveMapReturn() {
+  const hero = document.querySelector('.hero');
+  const anchor = document.getElementById('eventMapCard');
+  if (!hero || !hero.classList.contains('scratch-completed') ||
+      document.querySelector('main').classList.contains('hero-gated') ||
+      openedCards.size !== memoryCards.length || !anchor) return;
+  const state = {
+    version: 1, at: Date.now(), y: window.scrollY,
+    anchorTop: anchor.getBoundingClientRect().top,
+    flipped: memoryCards.map(card => card.classList.contains('is-flipped')),
+    music: musicRequested && !manualPaused
+  };
+  for (const name of ['sessionStorage', 'localStorage']) {
+    try { window[name].setItem(MAP_RETURN_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+}
+function clearMapReturn() {
+  for (const name of ['sessionStorage', 'localStorage']) {
+    try { window[name].removeItem(MAP_RETURN_KEY); } catch (_) {}
+  }
+}
+function readMapReturn() {
+  for (const name of ['sessionStorage', 'localStorage']) {
+    try {
+      const state = JSON.parse(window[name].getItem(MAP_RETURN_KEY) || 'null');
+      if (state && state.version === 1 && Number.isFinite(state.at) &&
+          Date.now() >= state.at && Date.now() - state.at < MAP_RETURN_TTL &&
+          Number.isFinite(state.y) && Number.isFinite(state.anchorTop) &&
+          Array.isArray(state.flipped) && state.flipped.length === memoryCards.length &&
+          state.flipped.every(v => typeof v === 'boolean')) return state;
+    } catch (_) {}
+  }
+  clearMapReturn();
+  return null;
+}
+function restoreMapReturn() {
+  const state = readMapReturn();
+  if (!state) return;
+  const intro = document.getElementById('intro');
+  const hero = document.querySelector('.hero');
+  const anchor = document.getElementById('eventMapCard');
+  if (!intro || !hero || !anchor) return;
+  // Khôi phục trực tiếp trạng thái đã hoàn thành, không chạy lại hoạt cảnh hay pháo hoa.
+  intro.classList.add('hide');
+  intro.setAttribute('aria-hidden', 'true');
+  intro.inert = true;
+  document.getElementById('openEnvelope').classList.add('opened');
+  document.getElementById('openEnvelope').setAttribute('aria-disabled', 'true');
+  document.getElementById('openBtn').disabled = true;
+  hero.classList.remove('reel-pending', 'reel-start');
+  hero.classList.add('scratch-completed');
+  hero.querySelector('.hero-inner').inert = false;
+  document.querySelectorAll('.spark-node').forEach(node => node.classList.add('lit'));
+  document.getElementById('sparkStatus').textContent = 'Đã thắp sáng 3 / 3 đốm lửa';
+  document.getElementById('preScratchBox').classList.add('done');
+  document.getElementById('scratchIntro').classList.add('active');
+  const canvas = document.getElementById('scratchCanvas');
+  if (canvas) canvas.remove();
+  const msg = document.getElementById('heroMessage');
+  msg.classList.add('show');
+  msg.setAttribute('aria-hidden', 'false');
+  // Mọi ảnh đã được khám phá trước khi người xem tới bản đồ.
+  memoryCards.forEach((card, i) => {
+    openedCards.add(card);
+    card.classList.toggle('is-flipped', state.flipped[i]);
+  });
+  updateMemoryProgress();
+  clearTimeout(memoryEndingTimer);
+  const ending = document.getElementById('memoryEnding');
+  if (ending) {
+    ending.classList.add('show');
+    ending.setAttribute('aria-hidden', 'false');
+    // Không chờ animation mở rộng làm sai lệch vị trí bản đồ lúc trở lại.
+    ending.style.transition = 'none';
+  }
+  ScrollGuard.remove('gallery');
+  ScrollGuard.remove('scratch');
+  ScrollGuard.remove('read');
+  ScrollGuard.remove('intro');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  let userMoved = false;
+  const stop = () => { userMoved = true; };
+  const inputs = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+  inputs.forEach(type => window.addEventListener(type, stop, {passive: true, once: true}));
+  function reposition() {
+    if (userMoved) return;
+    const rect = anchor.getBoundingClientRect();
+    const target = rect.height ? window.scrollY + rect.top - state.anchorTop : state.y;
+    window.scrollTo({top: Math.max(0, target), left: 0, behavior: 'instant'});
+    ScrollReveal.refresh();
+  }
+  reposition();
+  requestAnimationFrame(() => { reposition(); requestAnimationFrame(reposition); });
+  // Font tải muộn có thể làm thay đổi chiều cao các phần phía trên bản đồ.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reposition);
+  const onLoad = () => reposition();
+  window.addEventListener('load', onLoad, {once: true});
+  setTimeout(() => {
+    reposition(); userMoved = true;
+    inputs.forEach(type => window.removeEventListener(type, stop));
+    window.removeEventListener('load', onLoad);
+    if (ending) ending.style.removeProperty('transition');
+    clearMapReturn();
+  }, 1200);
+  // Trình duyệt có thể yêu cầu một lần chạm nữa để cho phép phát nhạc.
+  if (state.music) { musicRequested = true; manualPaused = false; playTrack(); }
+}
+restoreMapReturn();
+// Nếu trang được giữ nguyên trong bộ nhớ, không dựng lại giao diện và không cuộn lại.
+window.addEventListener('pageshow', e => { if (e.persisted) clearMapReturn(); });
 </script>
 </body>
 </html>
