@@ -1712,6 +1712,19 @@ body.music-playing #thanks-sec .mb-art-halo{animation:thanksBoxGlow 3s ease-in-o
 @keyframes thanksBoxGlow{0%,100%{opacity:.42;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){body.music-playing #thanks-sec .mb-art-halo{animation:none}}
 
+
+/* Cần đọc đĩa than: chung trục SVG, độc lập với chuyển động quay của đĩa. */
+.hero .ht-tonearm-swing { transform-box:view-box; transform-origin:0px 0px; animation:htTonearmSwing 9s infinite; transform:rotate(-17deg); }
+@keyframes htTonearmSwing {
+  0%, 12% { transform:rotate(-17deg); animation-timing-function:cubic-bezier(.45,0,.24,1); }
+  32% { transform:rotate(22deg); animation-timing-function:linear; }
+  65% { transform:rotate(30deg); animation-timing-function:cubic-bezier(.45,0,.24,1); }
+  87%, 100% { transform:rotate(-17deg); }
+}
+.hero .ht-tonearm-shadow { animation:htTonearmShadow 9s infinite; }
+@keyframes htTonearmShadow { 0%,12%,87%,100% { opacity:.65; transform:translate(5px,7px); } 32%,65% { opacity:.3; transform:translate(1px,2px); } }
+@media(max-width:640px) { .hero .ht-tonearm { transform-box:view-box; transform-origin:0px 0px; transform:translate(730px,515px) rotate(35deg); } }
+@media(prefers-reduced-motion:reduce) { .hero .ht-tonearm-swing { animation:none!important; transform:rotate(22deg); } .hero .ht-tonearm-shadow { animation:none!important; } }
 </style>
 <style>
 
@@ -1957,8 +1970,154 @@ html.hero-gated, html.hero-gated body { overscroll-behavior-y:none; }
 #dress-code .shirt-color { fill: var(--sw); }
 #dress-code .dress-item::after { background: var(--sw); height: 4px; box-shadow: 0 0 0 1px #a77b4344; }
 </style>
+<style id="retro-memory-upgrade">
+
+/* HỘI NGỘ — ký ức trên giấy, hiệu ứng ánh kim nhẹ; không sửa cơ chế lật hoặc dữ liệu. */
+#memories .photo-grid{position:relative;isolation:isolate;padding:12px;gap:18px;border-radius:22px;background:radial-gradient(ellipse at 15% 15%,#a1493038,transparent 53%),radial-gradient(ellipse at 90% 95%,#ad533333,transparent 58%),linear-gradient(145deg,#46151f,#26161b 55%,#471921);box-shadow:inset 0 0 0 1px #c68f4240,0 12px 38px #0004}
+#memories .photo-grid::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 13% 7%,#ffd18a90 0 1px,transparent 2px),radial-gradient(circle at 93% 31%,#ffd18a80 0 1px,transparent 3px),radial-gradient(circle at 34% 95%,#ffd18a80 0 1px,transparent 2px);background-size:117px 131px,151px 159px,171px 107px;animation:memoryDust 6s ease-in-out infinite alternate}
+#memories .memory-face{border:2px solid #c58d3f;border-radius:13px;box-shadow:0 6px 15px #14070b90,inset 0 0 0 2px #fff3d2,inset 0 0 0 4px #b6803944;}
+#memories .memory-front{background:var(--retro-paper),linear-gradient(145deg,#fff6dc,#e5c086);padding:8px}
+#memories .memory-back{isolation:isolate;overflow:hidden;display:flex;justify-content:center;gap:5px;padding:35px 18px 35px;background-color:#fff1d5;background-image:var(--retro-paper),radial-gradient(ellipse at 40% 40%,#fffaeb 0%,#fff0d0 55%,#eac58c 100%);background-blend-mode:multiply,normal;box-shadow:0 6px 16px #15080b99,inset 0 0 0 2px #fff6df,inset 0 0 0 4px #c08b4770,inset 0 0 24px #b17b3030;}
+#memories .memory-back::before{content:'';position:absolute;inset:7px;border:1px solid #b5803b69;border-radius:7px;pointer-events:none;z-index:-1;background:linear-gradient(135deg,#e6b87255 0 1px,transparent 1px) top left/20px 20px no-repeat;}
+#memories .memory-back::after{content:'';position:absolute;left:12%;right:12%;bottom:29px;height:1px;background:linear-gradient(90deg,transparent,#b98646aa,transparent);pointer-events:none;}
+#memories .memory-back-index{top:10px;left:11px;padding:4px 9px;border:1px solid #c78d42;border-radius:30px;background:linear-gradient(145deg,#ae3234,#721520);color:#fff0cf;box-shadow:0 2px 4px #7a422b30;font-size:.59rem;z-index:2;}
+#memories .memory-back p{position:relative;z-index:2;max-width:100%;font-size:clamp(.8rem,1.8vw,1rem);line-height:1.52;color:#492b1c;text-shadow:0 1px #fff7df;}
+#memories .memory-back small{position:absolute;bottom:10px;left:10px;right:10px;text-align:center;line-height:1.2;font-size:clamp(.48rem,1.2vw,.63rem);letter-spacing:.07em;color:#8d2529;z-index:2;}
+#memories .memory-back .mb-note{color:#9a6326;font-size:1.1rem;line-height:1;margin:0 0 4px;}
+#memories .memory-emblem{position:absolute;right:13px;top:12px;width:clamp(23px,4vw,34px);height:auto;color:#a36f34;opacity:.78;pointer-events:none;}
+#memories .memory-tape{position:absolute;right:-4px;top:2px;width:44px;height:12px;transform:rotate(28deg);background:repeating-linear-gradient(90deg,#e0b36b55 0 1px,transparent 1px 3px),linear-gradient(90deg,#f5ddab99,#e4b566bb);border:1px solid #c99a5670;pointer-events:none;z-index:1;}
+#memories .memory-glint{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;overflow:hidden;}
+#memories .memory-glint::before{content:'';position:absolute;inset:0;border:1px solid transparent;border-radius:inherit;background:linear-gradient(120deg,transparent 39%,#fff5cdbb 49%,#ffe2a388 50%,transparent 61%) -180% 0/55% 100% no-repeat;opacity:0;}
+#memories .is-flipped .memory-glint::before{animation:memoryGlint 7s ease-in-out infinite;animation-delay:var(--memory-delay,0s)}
+#memories .is-flipped .memory-emblem{animation:memoryIconFloat 4s ease-in-out infinite;animation-delay:var(--memory-delay,0s)}
+#memories .photo:nth-child(2){--memory-delay:-1.1s}#memories .photo:nth-child(3){--memory-delay:-2.2s}#memories .photo:nth-child(4){--memory-delay:-3.3s}#memories .photo:nth-child(5){--memory-delay:-4.4s}#memories .photo:nth-child(6){--memory-delay:-5.5s}
+#memories .is-flipped .memory-back .mb-note{animation:memoryNote 3.8s ease-in-out infinite;animation-delay:var(--memory-delay,0s)}
+@keyframes memoryGlint{0%,40%{opacity:0;background-position:-180% 0}48%{opacity:.7}67%{opacity:.7;background-position:280% 0}75%,100%{opacity:0;background-position:280% 0}}
+@keyframes memoryIconFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
+@keyframes memoryNote{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-3px);opacity:1}}
+@keyframes memoryDust{from{opacity:.35}to{opacity:.85}}
+/* Các hiệu ứng trang trí, không dịch chuyển cả khung hay ô nhập. */
+#event .retro-record i{animation:retroLabelSpin 12s linear infinite;background-image:radial-gradient(circle at 50% 50%,#43241b 0 7%,#fbe6ad 8% 10%,#bf8b42 11% 15%,transparent 16%),conic-gradient(from 30deg,#f9d58a,#e2a84a,#ffe6ae,#f9d58a);}
+#event .retro-ticket-head::after{background:linear-gradient(90deg,#b77c32,#ffe3a5,#b77c32,#ffe3a5,#b77c32);background-size:200% 100%;animation:retroGoldTravel 5s linear infinite;}
+#dress-code .swatch-ring{animation:retroRingBreathe 4s ease-in-out infinite;}
+#dress-code .dress-item:nth-child(2) .swatch-ring{animation-delay:-1.3s}#dress-code .dress-item:nth-child(3) .swatch-ring{animation-delay:-2.6s}
+#dress-code .swatch-shirt{animation:retroSwatchFloat 4.5s ease-in-out infinite;}
+#dress-code .dress-item:nth-child(2) .swatch-shirt{animation-delay:-1.5s}#dress-code .dress-item:nth-child(3) .swatch-shirt{animation-delay:-3s}
+#rsvp .retro-reply-stamp{animation:retroStampGlow 4s ease-in-out infinite;}
+#wish .retro-post-stamp .retro-icon{animation:retroIconLift 4s ease-in-out infinite;}
+#date .rv-live-action::after{opacity:1;background:linear-gradient(105deg,transparent 30%,#fff0b94f 50%,transparent 70%) -160% 0/60% 100% no-repeat;animation:retroCalendarShine 7s ease-in-out infinite;}
+#date .rv-live-digit strong{text-shadow:0 1px 0 #fff4d8,0 0 8px #9b5e2922;}
+@keyframes retroLabelSpin{to{transform:rotate(360deg)}}
+@keyframes retroGoldTravel{to{background-position:200% 0}}
+@keyframes retroRingBreathe{0%,100%{opacity:.65;transform:scale(.99)}50%{opacity:1;transform:scale(1.025)}}
+@keyframes retroSwatchFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes retroStampGlow{0%,100%{box-shadow:0 0 0 0 #eac17c33}50%{box-shadow:0 0 0 5px #eac17c44,0 0 12px #eac17c55}}
+@keyframes retroIconLift{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes retroCalendarShine{0%,45%{background-position:-160% 0}75%,100%{background-position:280% 0}}
+/* Pause animations in these blocks when outside the viewport. */
+#memories.retro-offscreen .photo-grid::before,#memories.retro-offscreen .memory-glint::before,#memories.retro-offscreen .memory-emblem,#memories.retro-offscreen .mb-note,#event.retro-offscreen .retro-record i,#event.retro-offscreen .retro-ticket-head::after,#dress-code.retro-offscreen .swatch-shirt,#dress-code.retro-offscreen .swatch-ring,#rsvp-section.retro-offscreen .retro-reply-stamp,#wishes-sec.retro-offscreen .retro-post-stamp .retro-icon,#date.retro-offscreen .rv-live-action::after{animation-play-state:paused;}
+@media(max-width:520px){#memories .photo-grid{padding:7px;gap:10px;border-radius:14px}#memories .photo.memory-flip-card{aspect-ratio:3/4;min-height:185px}#memories .memory-back{padding:34px 10px 31px;gap:4px}#memories .memory-back p{font-size:clamp(.72rem,2.85vw,.83rem);line-height:1.43}#memories .memory-back small{bottom:10px;font-size:.5rem;letter-spacing:.03em;left:7px;right:7px}#memories .memory-back::after{bottom:29px}#memories .memory-back-index{top:9px;left:8px;padding:3px 6px;font-size:.52rem}#memories .memory-emblem{right:9px;top:10px;width:23px}#memories .memory-tape{width:30px;height:9px}#memories .memory-back .mb-note{font-size:.91rem;margin:0}}
+@media(max-width:340px){#memories .photo-grid{grid-template-columns:1fr}#memories .photo.memory-flip-card{aspect-ratio:16/9;min-height:180px}}
+@media(prefers-reduced-motion:reduce){#memories .photo-grid::before,#memories .memory-glint::before,#memories .memory-emblem,#memories .mb-note,#event .retro-record i,#event .retro-ticket-head::after,#dress-code .swatch-ring,#dress-code .swatch-shirt,#rsvp .retro-reply-stamp,#wish .retro-post-stamp .retro-icon,#date .rv-live-action::after{animation:none!important;}}
+
+</style>
+
+<style id="hero-invite-beat-layout">
+/* Giữ nguyên chiều cao hero/đĩa than. Chỉ chia khoảng trống bên trong. */
+.hero-feature-group { display: contents; }
+.cassette-beat {
+  display: flex; align-items: center; justify-content: center;
+  height: 21px; gap: 4px; margin: 5px auto 0;
+  pointer-events: none;
+}
+.cassette-beat i {
+  display: block; width: 3px; height: var(--beat-h); border-radius: 3px;
+  background: linear-gradient(180deg,#ffe2a4,#c28b3b);
+  box-shadow: 0 0 5px #e6ae4440;
+  transform-origin: center; transform: scaleY(.45);
+  animation: cassetteBeatMotion var(--beat-speed) ease-in-out var(--beat-delay) infinite alternate;
+}
+.cassette-beat i:nth-child(3n+1) { background:linear-gradient(180deg,#d36456,#8f1d22); }
+@keyframes cassetteBeatMotion { from { transform:scaleY(.25); opacity:.55; } to { transform:scaleY(1); opacity:.98; } }
+/* Khi cào xong, đẩy riêng khung đọc thư về cuối màn hình bằng flex,
+   không dùng translate hay ép cuộn về một vị trí. */
+.hero.scratch-completed .hero-inner { align-self:stretch; display:flex; flex-direction:column; }
+.hero.scratch-completed .hero-copy { flex:1 0 auto; display:flex; flex-direction:column; }
+.hero.scratch-completed .hero-feature-group { flex:1 0 auto; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+.hero.scratch-completed .scratch-intro { width:100%; }
+.hero.scratch-completed .hero-message { flex:0 0 auto; width:100%; margin:clamp(15px,2.2vh,24px) auto 0; }
+.hero.scratch-completed { padding-bottom:clamp(18px,3vh,28px); }
+@media(max-height:620px) {
+  .hero.scratch-completed { padding-bottom:12px; }
+  .hero.scratch-completed .hero-message { margin-top:12px; }
+  .hero.scratch-completed .cassette-beat { height:17px; margin-top:3px; }
+  .hero.scratch-completed .cassette-beat i { height:calc(var(--beat-h) * .8); }
+}
+@media(max-width:520px) and (max-height:620px) {
+  .hero.scratch-completed { padding-top:48px; }
+}
+@media(prefers-reduced-motion:reduce) { .cassette-beat i { animation:none; transform:scaleY(.65); } }
+</style>
+<style id="champagne-refined">
+/* Champagne atmosphere, dark accents only where the artwork needs contrast. */
+body { isolation:isolate; background:#c6a15c; color:#53341c; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+ background:radial-gradient(ellipse at 50% 92%,#fff6dd 0%,#f1d8a0 26%,transparent 65%),
+ radial-gradient(ellipse at 50% 0%,#ddbd78 0%,transparent 62%),
+ linear-gradient(110deg,#76502c 0%,#aa793b 18%,#d7b775 48%,#c8a05c 73%,#81532e 100%); }
+.golden-scenery {position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.golden-scenery svg {width:100%;height:100%;display:block;}
+.golden-scenery .clouds {animation:champagneDrift 26s ease-in-out infinite alternate;transform-origin:center;}
+@keyframes champagneDrift {from{transform:translateX(-1%)}to{transform:translateX(2%)}}
+.golden-scenery .music-staff {opacity:.72;}
+#celebrationCanvas {z-index:1;}
+main {background:transparent;border-color:#ffe8ad88;box-shadow:0 0 38px #64401b16;}
+/* A completely opaque opening screen; no ghosting from the hero underneath. */
+#intro {background:radial-gradient(ellipse at 50% 30%,#fae9bc 0%,#e5c785 38%,#c09a58 70%,#936232 100%);}
+#intro::before {border-color:#fff1c6bb;box-shadow:inset 0 0 0 3px #95692d29;}
+#intro::after {border-color:#a97c3d44;box-shadow:0 0 0 22px #fff3cd22,0 0 0 44px #fff3cd16;}
+#intro .intro-copy h2 {color:#402717;text-shadow:0 1px 0 #fff3d0;}
+#intro .intro-copy h2 em {color:#792326;}
+#intro .intro-brand,#intro .intro-copy p,#intro .hint,#intro .intro-status {color:#59391f;text-shadow:none;}
+#intro .open-btn {background:linear-gradient(145deg,#a52d31,#67141b);color:#fff2ce;border-color:#f0cb7b;box-shadow:0 8px 24px #73411944;}
+#intro .envelope {filter:drop-shadow(0 5px 14px #81511b40);}
+#intro .intro-golden-scenery{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.85;}
+#intro .intro-golden-scenery svg{display:block;width:100%;height:100%;}
+#intro::after{opacity:.55;}
+/* Warm shaded stage behind the black vinyl, fading naturally into gold. */
+.hero {background:radial-gradient(ellipse at 50% 43%,#301b13e8 0%,#53341ed9 37%,#81532885 65%,#b68a4300 88%);}
+.hero .hero-copy .logo,.hero .hero-copy .eyebrow {color:#ffdfa0;text-shadow:0 1px 4px #25150d,0 0 10px #29170c;}
+.hero .hero-copy h1 {color:#fff9e8;text-shadow:0 2px 3px #21160d,0 4px 18px #21160d;}
+.hero .hero-copy h1 span {color:#ffdb83;}
+.hero .scratch-lead,.hero .scratch-instruction {color:#ffe5ac;text-shadow:0 1px 4px #32190f,0 0 7px #32190f;}
+.hero .pre-scratch-box {background:linear-gradient(145deg,#43291deb,#2c1b15ef);border-color:#dbaf66;}
+.hero .pre-scratch-title,.hero .spark-status {color:#ffe7b7;}
+.hero .scroll {color:#4c2b13;text-shadow:0 1px #fff0be;}
+/* Outside cards: dark brown text, burgundy emphasis. Inside cards: original colors. */
+main>section .wrap>.section-title {color:#492719;text-shadow:0 1px #fff3d4;}
+main>section .wrap>.section-title em {color:#842729;}
+main>section .wrap>.eyebrow,main>section .wrap>.calendar-hint,main>section .wrap>.memory-flip-hint {color:#722b22;text-shadow:0 1px #fff0cd;}
+main>section .wrap>.lead {color:#51321e;font-weight:500;text-shadow:0 1px #fff3d4;}
+.memory-progress,.memory-progress-top strong {color:#65351c;}
+.memory-progress-track {background:#7d4e293b;}
+.memory-progress-track span {background:linear-gradient(90deg,#86262b,#be782f);}
+main>section .wrap>.title-orn, main>section .wrap>.sound-divider {color:#864b1c;}
+/* The thank-you artwork already has dark burgundy corners: match that background, not gold. */
+#thanks-sec .thanks-artwork {background:#2a1017;border:1px solid #c49851;border-radius:20px;overflow:hidden;box-shadow:0 12px 34px #643b2540;}
+#thanks-sec .thanks-artwork img {filter:none;}
+#thanks-sec .thanks-panel {background:radial-gradient(ellipse at 50% 28%,#542727 0%,#361c1d 56%,#291619 100%);border:1px solid #d4ab68;box-shadow:0 18px 40px #6b432c45,inset 0 1px 0 #ffdc8b55;}
+#thanks-sec .thanks-panel p {color:#fff0d6;}
+#thanks-sec .thanks-panel p.script {color:#ffdb8e;}
+#thanks-sec .thanks-panel p.eb2,#thanks-sec .mb-label {color:#f8d99b;}
+#thanks-sec .btn {color:#2b170b;}
+footer {color:#51321e;border-color:#9e632a44;}
+footer strong,footer .footer-trail,footer .footer-trail .ft-note,footer .footer-trail .ant-icon,footer .footer-trail .ft-heart {color:#6f381d;}
+footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,#c49142);border-color:#956329;}
+@media(prefers-reduced-motion:reduce){.golden-scenery .clouds{animation:none;}}
+</style>
 </head>
 <body>
+<div class="golden-scenery" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="champagneCloudGrad"><stop stop-color="#fffdf0" stop-opacity=".87"/><stop offset=".65" stop-color="#fff4d4" stop-opacity=".55"/><stop offset="1" stop-color="#fff1d3" stop-opacity="0"/></radialGradient><linearGradient id="champagneRibbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9df" stop-opacity="0"/><stop offset=".5" stop-color="#fff7d7" stop-opacity=".9"/><stop offset="1" stop-color="#fff5d2" stop-opacity="0"/></linearGradient></defs><g class="clouds" fill="url(#champagneCloudGrad)"><ellipse cx="-40" cy="780" rx="220" ry="165"/><ellipse cx="50" cy="870" rx="200" ry="150"/><ellipse cx="130" cy="970" rx="240" ry="160"/><ellipse cx="230" cy="1050" rx="250" ry="180"/><ellipse cx="1020" cy="850" rx="240" ry="190"/><ellipse cx="920" cy="970" rx="240" ry="150"/><ellipse cx="800" cy="1050" rx="260" ry="170"/><ellipse cx="-70" cy="560" rx="125" ry="100"/><ellipse cx="1070" cy="650" rx="140" ry="120"/></g><g fill="none" stroke="url(#champagneRibbon)"><path d="M-60 890 Q300 820 530 880 T1070 720" stroke-width="2"/><path d="M-60 900 Q300 830 530 890 T1070 730" stroke-width="14" opacity=".19"/><path d="M-40 980 Q330 760 680 840 T1050 780" stroke-width="1.5"/></g><g class="music-staff" fill="none" stroke="#fff8df" stroke-width="1.15"><path d="M-60 230 C120 100 90 300 255 158 S380 35 450 45"/><path d="M-60 239 C120 109 90 309 255 167 S380 44 450 54"/><path d="M-60 248 C120 118 90 318 255 176 S380 53 450 63"/><path d="M-60 257 C120 127 90 327 255 185 S380 62 450 72"/><path d="M-60 266 C120 136 90 336 255 194 S380 71 450 81"/></g><g fill="#fff5d2" opacity=".65" font-family="Georgia,serif"><text x="63" y="183" font-size="34">♫</text><text x="190" y="205" font-size="26">♪</text><text x="316" y="99" font-size="34">♫</text><text x="901" y="280" font-size="32">♪</text><text x="930" y="650" font-size="29">♫</text></g></svg></div>
 
 <!-- Sprite hình con kiến dùng chung cho các khối trang trí -->
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
@@ -2047,6 +2206,7 @@ html.hero-gated, html.hero-gated body { overscroll-behavior-y:none; }
 
 <!-- Màn hình mở phong bì -->
 <div id="intro">
+<div class="intro-golden-scenery" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="introCloudGrad"><stop stop-color="#fffdf0" stop-opacity=".87"/><stop offset=".65" stop-color="#fff4d4" stop-opacity=".55"/><stop offset="1" stop-color="#fff1d3" stop-opacity="0"/></radialGradient><linearGradient id="introRibbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9df" stop-opacity="0"/><stop offset=".5" stop-color="#fff7d7" stop-opacity=".9"/><stop offset="1" stop-color="#fff5d2" stop-opacity="0"/></linearGradient></defs><g class="clouds" fill="url(#introCloudGrad)"><ellipse cx="-40" cy="780" rx="220" ry="165"/><ellipse cx="50" cy="870" rx="200" ry="150"/><ellipse cx="130" cy="970" rx="240" ry="160"/><ellipse cx="230" cy="1050" rx="250" ry="180"/><ellipse cx="1020" cy="850" rx="240" ry="190"/><ellipse cx="920" cy="970" rx="240" ry="150"/><ellipse cx="800" cy="1050" rx="260" ry="170"/><ellipse cx="-70" cy="560" rx="125" ry="100"/><ellipse cx="1070" cy="650" rx="140" ry="120"/></g><g fill="none" stroke="url(#introRibbon)"><path d="M-60 890 Q300 820 530 880 T1070 720" stroke-width="2"/><path d="M-60 900 Q300 830 530 890 T1070 730" stroke-width="14" opacity=".19"/><path d="M-40 980 Q330 760 680 840 T1050 780" stroke-width="1.5"/></g><g class="music-staff" fill="none" stroke="#fff8df" stroke-width="1.15"><path d="M-60 230 C120 100 90 300 255 158 S380 35 450 45"/><path d="M-60 239 C120 109 90 309 255 167 S380 44 450 54"/><path d="M-60 248 C120 118 90 318 255 176 S380 53 450 63"/><path d="M-60 257 C120 127 90 327 255 185 S380 62 450 72"/><path d="M-60 266 C120 136 90 336 255 194 S380 71 450 81"/></g><g fill="#fff5d2" opacity=".65" font-family="Georgia,serif"><text x="63" y="183" font-size="34">♫</text><text x="190" y="205" font-size="26">♪</text><text x="316" y="99" font-size="34">♫</text><text x="901" y="280" font-size="32">♪</text><text x="930" y="650" font-size="29">♫</text></g></svg></div>
   <div class="intro-card">
     <div class="eyebrow intro-brand">ANTS HOUSE · 2026–2027</div>
     <div class="intro-stage">
@@ -2220,6 +2380,39 @@ html.hero-gated, html.hero-gated body { overscroll-behavior-y:none; }
 <g class="record-rotor" style="--record-period:22s;--record-delay:-3s;--counter-direction:reverse"><g transform="translate(767 400)"><g class="record-note-upright"><g transform="scale(.7)"><use href="#htNoteSingle" opacity=".6"/></g></g></g></g>
 <g class="record-rotor" style="--record-period:27s;--record-delay:-15s;--counter-direction:reverse"><g transform="translate(776 400)"><g class="record-note-upright"><g transform="scale(.7)"><use href="#htNoteDouble" opacity=".6"/></g></g></g></g>
 <g class="record-rotor" style="--record-period:19s;--record-delay:-12s;--counter-direction:reverse"><g transform="translate(758 400)"><g class="record-note-upright"><g transform="scale(.7)"><use href="#htNoteSingle" opacity=".6"/></g></g></g></g>
+
+<!-- Cần đọc đĩa: không nằm trong nhóm record-rotor, không quay theo đĩa. -->
+<defs>
+  <linearGradient id="htArmMetal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#79501f"/><stop offset=".24" stop-color="#d4a35d"/><stop offset=".48" stop-color="#fff0bb"/><stop offset=".62" stop-color="#d8a45a"/><stop offset="1" stop-color="#815322"/></linearGradient>
+  <radialGradient id="htArmPivot" cx="35%" cy="28%" r="75%"><stop stop-color="#fff1b9"/><stop offset=".38" stop-color="#d0a05d"/><stop offset=".72" stop-color="#89602f"/><stop offset="1" stop-color="#37251a"/></radialGradient>
+  <linearGradient id="htArmHead" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9b1"/><stop offset=".42" stop-color="#d3a263"/><stop offset="1" stop-color="#91602e"/></linearGradient>
+</defs>
+<g class="ht-tonearm" transform="translate(728 205)" aria-hidden="true">
+  <circle cx="2" cy="5" r="27" fill="#090708" opacity=".7"/>
+  <circle r="25" fill="#302219" stroke="#9b713a" stroke-width="2"/>
+  <circle r="20" fill="url(#htArmPivot)" stroke="#e3c18a" stroke-width="1.4"/>
+  <circle r="14" fill="#453024" stroke="#b3884b" stroke-width="2"/>
+  <g class="ht-tonearm-swing">
+    <g class="ht-tonearm-shadow" fill="none" stroke="#090708" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -36 V126 Q0 153 -10 174 L-30 218" stroke-width="13"/>
+      <path d="M-30 218 L-40 242" stroke-width="26"/>
+    </g>
+    <path d="M0 -36 V126 Q0 153 -10 174 L-30 218" fill="none" stroke="#49301c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 -36 V126 Q0 153 -10 174 L-30 218" fill="none" stroke="url(#htArmMetal)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-2 20 V126 Q-2 152 -12 174 L-31 214" fill="none" stroke="#fff0bd" stroke-opacity=".75" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="-13" y="-48" width="26" height="33" rx="7" fill="url(#htArmMetal)" stroke="#5c3c20" stroke-width="1.5"/>
+    <path d="M-12 -39 H12 M-12 -23 H12" stroke="#f7dca0" stroke-opacity=".55"/>
+    <circle r="10" fill="url(#htArmPivot)" stroke="#ffe0a4" stroke-width="1"/>
+    <g transform="translate(-30 218) rotate(23)">
+      <rect x="-7" y="-7" width="14" height="13" rx="3" fill="#a67c43" stroke="#f2d49a"/>
+      <path d="M-11 3 Q-13 3 -13 7 V25 Q-13 29 -9 29 H9 Q13 29 13 25 V7 Q13 3 11 3Z" fill="url(#htArmHead)" stroke="#57371c" stroke-width="1.5"/>
+      <path d="M-8 7 H8 M-8 22 H8" stroke="#ffe5a9" stroke-width="1.3"/>
+      <circle cx="-6" cy="13" r="2" fill="#5d4028" stroke="#f1d294" stroke-width=".7"/><circle cx="6" cy="13" r="2" fill="#5d4028" stroke="#f1d294" stroke-width=".7"/>
+      <path d="M-7 29 H7 L5 33 H-5Z" fill="#332321"/>
+      <path d="M0 32 L-2 37" stroke="#f8df9d" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</g>
 </svg></div>
     <div class="hero-bg-ants" aria-hidden="true">
       <svg class="ant-icon"><use href="#ants-ant"/></svg>
@@ -2246,6 +2439,7 @@ html.hero-gated, html.hero-gated body { overscroll-behavior-y:none; }
 
     <div class="hero-inner">
       <div class="hero-copy">
+        <div class="hero-feature-group">
         <div class="logo">A N T S &nbsp; H O U S E</div>
         <div class="eyebrow">A LITTLE INVITATION · A BIG REUNION</div>
         <h1>HỘI NGỘ<span>2026 — 2027</span></h1>
@@ -2277,8 +2471,11 @@ html.hero-gated, html.hero-gated body { overscroll-behavior-y:none; }
           <div class="scratch-soundmark cassette-vintage" aria-hidden="true">
             <svg class="cassette-real" viewBox="0 0 160 100" style="--cassette-name-display:none"><use href="#ic-cassette"/></svg>
           </div>
+          <div class="cassette-beat" aria-hidden="true"><i style="--beat-h:5px;--beat-delay:-0.00s;--beat-speed:0.69s"></i><i style="--beat-h:9px;--beat-delay:-0.17s;--beat-speed:0.82s"></i><i style="--beat-h:13px;--beat-delay:-0.35s;--beat-speed:0.95s"></i><i style="--beat-h:8px;--beat-delay:-0.52s;--beat-speed:1.08s"></i><i style="--beat-h:17px;--beat-delay:-0.69s;--beat-speed:1.21s"></i><i style="--beat-h:11px;--beat-delay:-0.86s;--beat-speed:0.77s"></i><i style="--beat-h:19px;--beat-delay:-1.04s;--beat-speed:0.90s"></i><i style="--beat-h:14px;--beat-delay:-1.21s;--beat-speed:1.03s"></i><i style="--beat-h:21px;--beat-delay:-1.38s;--beat-speed:1.16s"></i><i style="--beat-h:12px;--beat-delay:-0.16s;--beat-speed:0.71s"></i><i style="--beat-h:17px;--beat-delay:-0.33s;--beat-speed:0.84s"></i><i style="--beat-h:8px;--beat-delay:-0.50s;--beat-speed:0.97s"></i><i style="--beat-h:13px;--beat-delay:-0.68s;--beat-speed:1.10s"></i><i style="--beat-h:9px;--beat-delay:-0.85s;--beat-speed:1.23s"></i><i style="--beat-h:5px;--beat-delay:-1.02s;--beat-speed:0.78s"></i></div>
           <div class="scratch-instruction">✦ CHẠM NHẸ LỚP PHỦ ĐỂ KHÁM PHÁ BẤT NGỜ ✦</div>
         </div>
+
+        </div><!-- hero-feature-group -->
 
         <!-- Lời mời hiện ra sau khi cào xong -->
         <div aria-hidden="true" class="hero-message" id="heroMessage">
@@ -2418,37 +2615,43 @@ html.hero-gated, html.hero-gated body { overscroll-behavior-y:none; }
         <article class="photo memory-flip-card" role="button" tabindex="0">
           <div class="memory-flip-inner">
             <div class="memory-face memory-front"><span class="memory-front-index">1 / 6</span><div class="photo-frame"><img loading="eager" decoding="async" fetchpriority="high" alt="Đại gia đình Ants House" src="images/ants-07.jpg"/></div><span class="memory-front-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="memory-front-mark">♪ CHẠM ĐỂ LẬT</span></div>
-            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 1 / 6</span><span class="mb-note" aria-hidden="true">♪</span><p>Đôi khi chỉ cần nhìn lại một tấm hình, cả một căn phòng thân quen như hiện về.</p><small>NHỮNG NGÀY MÌNH CÓ NHAU</small></div>
+            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 1 / 6</span>
+          <svg class="memory-emblem" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="32" height="22" rx="3"/><path d="M11 9l3-5h11l3 5M28 14h4"/><circle cx="20" cy="20" r="7"/><circle cx="20" cy="20" r="4"/></svg><span class="memory-tape" aria-hidden="true"></span><span class="memory-glint" aria-hidden="true"></span><span class="mb-note" aria-hidden="true">♪</span><p>Đôi khi chỉ cần nhìn lại một tấm hình, cả một căn phòng thân quen như hiện về.</p><small>NHỮNG NGÀY MÌNH CÓ NHAU</small></div>
           </div>
         </article>
         <article class="photo memory-flip-card" role="button" tabindex="0">
           <div class="memory-flip-inner">
             <div class="memory-face memory-front"><span class="memory-front-index">2 / 6</span><div class="photo-frame"><img loading="eager" decoding="async" fetchpriority="high" alt="Khoảnh khắc tập thể Ants House" src="images/ants-08.jpg"/></div><span class="memory-front-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="memory-front-mark">♪ CHẠM ĐỂ LẬT</span></div>
-            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 2 / 6</span><span class="mb-note" aria-hidden="true">♪</span><p>Có những lần gặp gỡ tưởng bình thường, vậy mà sau này lại thành điều mình nhớ nhất.</p><small>MỘT CUỘC HẸN THÂN QUEN</small></div>
+            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 2 / 6</span>
+          <svg class="memory-emblem" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h32v7a4 4 0 0 0 0 8v7H4v-7a4 4 0 0 0 0-8zM11 12v16M29 12v16"/><path d="m20 14 2 4 5 .5-3.5 3 1 5-4.5-2.5-4.5 2.5 1-5-3.5-3 5-.5z"/></svg><span class="memory-tape" aria-hidden="true"></span><span class="memory-glint" aria-hidden="true"></span><span class="mb-note" aria-hidden="true">♪</span><p>Có những lần gặp gỡ tưởng bình thường, vậy mà sau này lại thành điều mình nhớ nhất.</p><small>MỘT CUỘC HẸN THÂN QUEN</small></div>
           </div>
         </article>
         <article class="photo memory-flip-card" role="button" tabindex="0">
           <div class="memory-flip-inner">
             <div class="memory-face memory-front"><span class="memory-front-index">3 / 6</span><div class="photo-frame"><img loading="eager" decoding="async" fetchpriority="high" alt="Kỷ niệm cùng màu áo Ants House" src="images/ants-09.jpg"/></div><span class="memory-front-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="memory-front-mark">♪ CHẠM ĐỂ LẬT</span></div>
-            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 3 / 6</span><span class="mb-note" aria-hidden="true">♪</span><p>Sắc áo vàng, những nụ cười và cảm giác mình luôn có một nơi để thuộc về.</p><small>MÀU ÁO CỦA CHÚNG TA</small></div>
+            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 3 / 6</span>
+          <svg class="memory-emblem" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m13 5-9 5-3 8 8 4 3-5v17h16V17l3 5 8-4-3-8-9-5q-7 9-14 0zM12 30h16"/></svg><span class="memory-tape" aria-hidden="true"></span><span class="memory-glint" aria-hidden="true"></span><span class="mb-note" aria-hidden="true">♪</span><p>Sắc áo vàng, những nụ cười và cảm giác mình luôn có một nơi để thuộc về.</p><small>MÀU ÁO CỦA CHÚNG TA</small></div>
           </div>
         </article>
         <article class="photo memory-flip-card" role="button" tabindex="0">
           <div class="memory-flip-inner">
             <div class="memory-face memory-front"><span class="memory-front-index">4 / 6</span><div class="photo-frame"><img loading="eager" decoding="async" fetchpriority="high" alt="Hoạt động buổi tối của Ants House" src="images/ants-10.jpg"/></div><span class="memory-front-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="memory-front-mark">♪ CHẠM ĐỂ LẬT</span></div>
-            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 4 / 6</span><span class="mb-note" aria-hidden="true">♪</span><p>Đêm có thể khép lại, nhưng tiếng cười và những khoảnh khắc ấy vẫn còn ở đây.</p><small>NHỮNG ĐIỀU CÒN SÁNG</small></div>
+            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 4 / 6</span>
+          <svg class="memory-emblem" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 4A16 16 0 1 0 36 27 17 17 0 0 1 26 4z"/><path d="M31 5v8m-4-4h8M36 15v6m-3-3h6"/></svg><span class="memory-tape" aria-hidden="true"></span><span class="memory-glint" aria-hidden="true"></span><span class="mb-note" aria-hidden="true">♪</span><p>Đêm có thể khép lại, nhưng tiếng cười và những khoảnh khắc ấy vẫn còn ở đây.</p><small>NHỮNG ĐIỀU CÒN SÁNG</small></div>
           </div>
         </article>
         <article class="photo memory-flip-card" role="button" tabindex="0">
           <div class="memory-flip-inner">
             <div class="memory-face memory-front"><span class="memory-front-index">5 / 6</span><div class="photo-frame"><img loading="eager" decoding="async" fetchpriority="high" alt="Những thành viên Ants House" src="images/ants-11.jpg"/></div><span class="memory-front-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="memory-front-mark">♪ CHẠM ĐỂ LẬT</span></div>
-            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 5 / 6</span><span class="mb-note" aria-hidden="true">♪</span><p>Mỗi người góp một câu chuyện, ghép lại thành một hành trình thật đáng quý.</p><small>MỘT HÀNH TRÌNH CHUNG</small></div>
+            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 5 / 6</span>
+          <svg class="memory-emblem" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3v34M5 8h25l7 5-7 5H5zM35 21H10l-7 5 7 5h25z"/></svg><span class="memory-tape" aria-hidden="true"></span><span class="memory-glint" aria-hidden="true"></span><span class="mb-note" aria-hidden="true">♪</span><p>Mỗi người góp một câu chuyện, ghép lại thành một hành trình thật đáng quý.</p><small>MỘT HÀNH TRÌNH CHUNG</small></div>
           </div>
         </article>
         <article class="photo memory-flip-card" role="button" tabindex="0">
           <div class="memory-flip-inner">
             <div class="memory-face memory-front"><span class="memory-front-index">6 / 6</span><div class="photo-frame"><img loading="eager" decoding="async" fetchpriority="high" alt="Các thế hệ thành viên Ants House" src="images/ants-12.jpg"/></div><span class="memory-front-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="memory-front-mark">♪ CHẠM ĐỂ LẬT</span></div>
-            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 6 / 6</span><span class="mb-note" aria-hidden="true">♪</span><p>Dù mỗi người đi trên một con đường, chúng ta vẫn có chung một điểm hẹn.</p><small>HẸN NGÀY TRỞ VỀ</small></div>
+            <div class="memory-face memory-back"><span class="memory-back-index">ẢNH 6 / 6</span>
+          <svg class="memory-emblem" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 32S7 19 7 12a13 13 0 0 1 26 0c0 7-13 20-13 20z"/><circle cx="20" cy="12" r="5"/><path d="M20 34c-1 5-13 2-14 5" stroke-dasharray="2 3"/></svg><span class="memory-tape" aria-hidden="true"></span><span class="memory-glint" aria-hidden="true"></span><span class="mb-note" aria-hidden="true">♪</span><p>Dù mỗi người đi trên một con đường, chúng ta vẫn có chung một điểm hẹn.</p><small>HẸN NGÀY TRỞ VỀ</small></div>
           </div>
         </article>
       </div>
@@ -3611,7 +3814,7 @@ const celebCanvas = document.getElementById('celebrationCanvas');
 const cCtx = celebCanvas.getContext('2d');
 let cw = 0, ch = 0;
 const rockets = [], particles = [], rings = [], embers = [], flashes = [];
-const palette = ['#ffd873', '#fff3c4', '#ffb35c', '#ff7a5c', '#ffffff', '#f6c15b', '#ffe9a8', '#ff9d76', '#ff8fb0', '#d3a6ff', '#ffe28a', '#ff6f86', '#fff0b8', '#ffd9e8'];
+const palette = ['#ffcb66','#fff1be','#ffb44c','#ffdf94','#ffffff','#ffc564','#ffe9a8','#fcb36a','#fff0b8'];
 
 function resizeCelebration() {
   const dpr = Math.min(1.25, window.devicePixelRatio || 1);
@@ -3658,8 +3861,8 @@ function explode(x, y, big) {
       life: 1,
       decay: Math.random() * (big ? 0.011 : 0.016) + (big ? 0.006 : 0.009),
       color: Math.random() < 0.72 ? base : (alt && Math.random() < 0.5 ? alt : palette[(Math.random() * palette.length) | 0]),
-      size: Math.random() * 2.4 + 1.3,
-      crack: Math.random() < (big ? 0.18 : 0.12),
+      size: Math.random() * 1.5 + 0.8,
+      crack: Math.random() < (big ? 0.06 : 0.02),
       tw: Math.random() * Math.PI * 2,
       twinkle: Math.random() < 0.5
     });
@@ -3717,7 +3920,7 @@ function animateCelebration() {
     const g = rings[i];
     g.r += g.width > 3 ? 3.4 : 2.6; g.alpha -= g.decay;
     if (g.alpha <= 0) { rings.splice(i, 1); continue; }
-    cCtx.globalAlpha = Math.max(0, g.alpha) * 0.9;
+    cCtx.globalAlpha = Math.max(0, g.alpha) * 0.28;
     cCtx.strokeStyle = '#fff6d5'; cCtx.lineWidth = g.width;
     cCtx.beginPath(); cCtx.arc(g.x, g.y, g.r, 0, Math.PI * 2); cCtx.stroke();
   }
@@ -3749,9 +3952,15 @@ function animateCelebration() {
     const depth = 0.55 + 0.65 * s.z;
     let alpha = Math.max(0, s.life) * depth;
     if (s.twinkle) { s.tw += 0.18; alpha *= 0.72 + 0.28 * Math.sin(s.tw); }
-    cCtx.globalAlpha = alpha * 0.55;
-    cCtx.strokeStyle = s.color; cCtx.lineWidth = s.size * 0.85;
-    cCtx.beginPath(); cCtx.moveTo(s.px, s.py); cCtx.lineTo(s.x, s.y); cCtx.stroke();
+    // Fine amber light trail with a luminous tip, no outline around particles.
+    cCtx.globalCompositeOperation = 'source-over';
+    cCtx.globalAlpha = alpha * .48;
+    cCtx.strokeStyle = '#bd671c'; cCtx.lineWidth = Math.max(.65,s.size*.72);
+    cCtx.beginPath(); cCtx.moveTo(s.x-s.vx*3.2,s.y-s.vy*3.2); cCtx.lineTo(s.x,s.y); cCtx.stroke();
+    cCtx.globalCompositeOperation = 'lighter';
+    cCtx.globalAlpha = alpha * .86;
+    cCtx.strokeStyle = s.color; cCtx.lineWidth = Math.max(.55,s.size*.46);
+    cCtx.beginPath(); cCtx.moveTo(s.x-s.vx*2.6,s.y-s.vy*2.6); cCtx.lineTo(s.x,s.y); cCtx.stroke();
     if (s.big) {
       cCtx.globalAlpha = alpha * 0.16; cCtx.fillStyle = s.color;
       cCtx.beginPath(); cCtx.arc(s.x, s.y, s.size * 3.1 * depth, 0, Math.PI * 2); cCtx.fill();
@@ -3907,6 +4116,9 @@ function restoreMapReturn() {
 restoreMapReturn();
 // Nếu trang được giữ nguyên trong bộ nhớ, không dựng lại giao diện và không cuộn lại.
 window.addEventListener('pageshow', e => { if (e.persisted) clearMapReturn(); });
+</script>
+<script id="retro-decoration-observer">
+(()=>{if(!('IntersectionObserver' in window))return;const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('retro-offscreen',!e.isIntersecting)),{rootMargin:'120px'});document.querySelectorAll('#memories,#date,#event,#dress-code,#rsvp-section,#wishes-sec').forEach(el=>observer.observe(el));})();
 </script>
 </body>
 </html>
