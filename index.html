@@ -901,7 +901,17 @@ section { padding: 84px 20px; }
   border: 2px solid #d49d42;
   background: linear-gradient(135deg, #efe2c4, #d9c08d);
 }
-.map-frame iframe { display: block; width: 100%; height: 210px; border: 0; pointer-events: none; filter: saturate(0.92); }
+/* Bản đồ thật: tải các ô bản đồ trực tiếp, không nhúng trang web bên ngoài. */
+.map-frame .map-viewport { position:relative; width:100%; height:210px; overflow:hidden; background:#e9e3d4; isolation:isolate; }
+.map-frame .map-tiles { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.map-frame .map-tiles img { position:absolute; width:256px; height:256px; max-width:none; display:block; border:0; }
+.map-frame .map-marker { position:absolute; left:50%; top:50%; width:29px; height:39px; transform:translate(-50%,-100%); z-index:2; pointer-events:none; filter:drop-shadow(0 2px 3px #0005); }
+.map-frame .map-status { position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:7px; padding:40px 15px 34px; background:linear-gradient(135deg,#f8edcfed,#e8d5a9ed); color:#58381e; font-size:.78rem; line-height:1.45; text-align:center; }
+.map-frame .map-status button { padding:6px 14px; border:1px solid #b98b40; border-radius:20px; color:#592e19; background:#fff7e5; font-weight:700; font-size:.72rem; }
+.map-frame .map-attribution { position:absolute; bottom:0; left:0; padding:2px 5px; background:#fffffff0; color:#333; font:10px/1.3 Arial,sans-serif; z-index:4; }
+.map-frame .map-attribution a { color:#174a81; }
+.map-frame .map-pin-tag,.map-frame .map-open-tag { z-index:5; pointer-events:none; }
+.map-frame .map-open-tag { bottom:20px; }
 .map-frame .map-pin-tag {
   position: absolute; top: 10px; left: 10px;
   display: inline-flex; align-items: center; gap: 6px;
@@ -2194,7 +2204,7 @@ body.music-playing #thanks-sec .mb-art-halo{animation:thanksBoxGlow 3s ease-in-o
           <svg class="ant-icon quote-ant qb" aria-hidden="true"><use href="#ants-ant"/></svg>
           <span class="quote-note qn-tl" aria-hidden="true">♪</span>
           <span class="quote-note qn-br" aria-hidden="true">♫</span>
-          “Một năm nữa lại qua, Ants House thương mời anh/chị về chung vui tại chương trình Hội Ngộ 2026 – 2027. Nơi những câu chuyện cũ được kể lại và ngọn lửa nhiệt huyết tiếp tục được truyền trao.”
+          “Một năm nữa lại qua, Ants House thân mời anh/chị về chung vui tại chương trình Hội Ngộ 2026 – 2027. Nơi những câu chuyện cũ được kể lại và ngọn lửa nhiệt huyết tiếp tục được truyền trao.”
         </div>
         <p>Có thể chúng ta đã có những ngày thật bận rộn với công việc, những lịch trình riêng và cả những hành trình mới. Có người vẫn đang đồng hành mỗi ngày, có người đã rẽ sang một ngã đường khác, nhưng những kỷ niệm tại Ants House vẫn luôn là một phần thật đẹp.</p>
         <p>Sự hiện diện của anh/chị chính là niềm vui lớn nhất để ngày hội ngộ thêm trọn vẹn và ấm áp.</p>
@@ -2298,7 +2308,7 @@ body.music-playing #thanks-sec .mb-art-halo{animation:thanksBoxGlow 3s ease-in-o
         <div class="eyebrow" style="color:var(--crimson)">VÀ ĐIỀU MÌNH GIỮ LẠI</div>
         <h3>Chúng ta vẫn có <em>một nơi để quay về.</em></h3>
         <p>Rồi mỗi người sẽ lại đi về một phía. Nhưng có những nơi, dù đã rời xa, ta vẫn thấy mình thuộc về. Ants House là một nơi như thế.</p>
-        <strong>Hẹn gặp lại nhau — không chỉ trong những tấm ảnh, mà ngay trước mắt. ♡</strong>
+        <strong>Hẹn gặp lại nhau — không chỉ qua những tấm ảnh, mà ngay trước mắt. ♡</strong>
       </div>
     </div>
   </section>
@@ -2308,7 +2318,7 @@ body.music-playing #thanks-sec .mb-art-halo{animation:thanksBoxGlow 3s ease-in-o
     <div class="wrap center reveal">
       <div class="eyebrow">THE DAY WE MEET AGAIN</div>
       <h2 class="section-title">Đánh dấu một ngày<br/><em>mình gặp lại nhau</em></h2>
-      <p class="lead">Tháng Mười Hai có rất nhiều ngày, nhưng có một ngày đang chờ tất cả chúng ta cùng trở về.</p>
+      <p class="lead">Tháng 12 có rất nhiều ngày, nhưng có một ngày đang chờ tất cả chúng ta cùng trở về.</p>
 
       <div class="calendar-shell">
         <div class="calendar-top">
@@ -2360,7 +2370,12 @@ body.music-playing #thanks-sec .mb-art-halo{animation:thanksBoxGlow 3s ease-in-o
           <div class="event-item"><span>Địa điểm</span><strong>Angel Coffee · Đà Nẵng</strong></div>
         </div>
         <div class="map-frame">
-          <iframe title="Bản đồ vị trí Angel Coffee, Đà Nẵng" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=108.18250%2C16.06390%2C108.19420%2C16.07010&amp;layer=mapnik&amp;marker=16.0669915%2C108.1883654"></iframe>
+          <div class="map-viewport" id="eventMapViewport" role="group" aria-label="Bản đồ vị trí Angel Coffee, Đà Nẵng">
+            <div class="map-tiles" aria-hidden="true"></div>
+            <svg class="map-marker" viewBox="0 0 30 40" aria-hidden="true" hidden><path d="M15 1C7 1 1 7 1 15c0 9 14 24 14 24s14-15 14-24C29 7 23 1 15 1Z" fill="#8f1d22" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5" fill="#fff6df"/></svg>
+            <div class="map-status" role="status"><span class="map-status-text">Đang tải bản đồ…</span><button type="button" class="map-retry" hidden>Thử tải lại</button></div>
+            <div class="map-attribution" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</div>
+          </div>
           <span class="map-pin-tag">📍 Angel Coffee · Đà Nẵng</span>
           <span class="map-open-tag">BẤM ĐỂ MỞ MAPS ↗</span>
         </div>
@@ -3330,8 +3345,76 @@ if (backBtn) backBtn.addEventListener('click', () => window.scrollTo({ top: 0, b
   if (!card) return;
   const mapsUrl = 'https://www.google.com/maps/place/Angel+Coffee/@16.0669915,108.1883654,17z/data=!3m1!4b1!4m6!3m5!1s0x3142191be4a3dac7:0xb2b61fdd315bc4ed!8m2!3d16.0669915!4d108.1883654!16s%2Fg%2F11sshqddqk?entry=ttu';
   const openMaps = () => window.open(mapsUrl, '_blank', 'noopener,noreferrer');
-  card.addEventListener('click', e => { if (e.target.closest('a')) return; openMaps(); });
-  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMaps(); } });
+  card.addEventListener('click', e => { if (e.target.closest('a, button')) return; openMaps(); });
+  card.addEventListener('keydown', e => { if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openMaps(); } });
+})();
+
+
+// Bản đồ xem trước thực tế, chỉ tải các ô đang hiển thị (không prefetch/offline).
+(() => {
+  const viewport = document.getElementById('eventMapViewport');
+  if (!viewport) return;
+  const layer = viewport.querySelector('.map-tiles');
+  const marker = viewport.querySelector('.map-marker');
+  const status = viewport.querySelector('.map-status');
+  const text = viewport.querySelector('.map-status-text');
+  const retry = viewport.querySelector('.map-retry');
+  const attribution = viewport.querySelector('.map-attribution');
+  const lat = 16.0669915, lon = 108.1883654, z = 16, size = 256;
+  const n = 2 ** z, phi = lat * Math.PI / 180;
+  const centerX = (lon + 180) / 360 * n * size;
+  const centerY = (1 - Math.asinh(Math.tan(phi)) / Math.PI) / 2 * n * size;
+  let active = false, generation = 0, timer = 0, lastWidth = 0, failed = false;
+  function loadMap(force = false) {
+    const w = viewport.clientWidth, h = viewport.clientHeight;
+    if (!active || !w || !h || (!force && lastWidth === w)) return;
+    lastWidth = w;
+    failed = false;
+    const run = ++generation;
+    clearTimeout(timer);
+    layer.replaceChildren();
+    marker.setAttribute('hidden', ''); attribution.hidden = true;
+    status.hidden = false; retry.hidden = true; text.textContent = 'Đang tải bản đồ…';
+    const left = centerX - w / 2, top = centerY - h / 2;
+    const x0 = Math.floor(left / size), x1 = Math.ceil((left + w) / size) - 1;
+    const y0 = Math.floor(top / size), y1 = Math.ceil((top + h) / size) - 1;
+    let pending = (x1 - x0 + 1) * (y1 - y0 + 1);
+    function fail() {
+      if (generation !== run || failed) return;
+      failed = true; clearTimeout(timer);
+      text.textContent = 'Chưa tải được bản đồ. Bạn có thể thử lại hoặc mở Maps.';
+      retry.hidden = false;
+    }
+    timer = setTimeout(fail, 10000);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const img = new Image();
+      img.alt = ''; img.decoding = 'async';
+      img.referrerPolicy = 'strict-origin-when-cross-origin';
+      img.style.left = (x * size - left) + 'px';
+      img.style.top = (y * size - top) + 'px';
+      img.onload = () => {
+        if (generation !== run) return;
+        if (--pending === 0) {
+          failed = false; clearTimeout(timer); status.hidden = true;
+          marker.removeAttribute('hidden'); attribution.hidden = false;
+        }
+      };
+      img.onerror = fail;
+      layer.appendChild(img);
+      img.src = `https://tile.openstreetmap.org/${z}/${((x % n) + n) % n}/${y}.png`;
+    }
+  }
+  function start() { active = true; loadMap(); }
+  retry.addEventListener('click', e => { e.stopPropagation(); loadMap(true); });
+  window.addEventListener('online', () => { if (active && failed) loadMap(true); });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { observer.disconnect(); start(); }
+    });
+    observer.observe(viewport);
+  } else { start(); }
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (active) loadMap(); }).observe(viewport);
+  else window.addEventListener('resize', () => { if (active) loadMap(); });
 })();
 
 // 8. PHÁO HOA 3D SÁNG (thay hoa giấy): rocket bay lên nổ, hạt có chiều sâu z, quầng sáng additive + vệt sáng
