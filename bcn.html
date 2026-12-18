@@ -2200,7 +2200,34 @@ body.bcn-stage-intro .music{visibility:hidden}
 }
 #story .bcn-letter::before,#story .bcn-letter::after{content:none}
 #story .bcn-letter-mini{display:flex;justify-content:center;align-items:center;gap:11px;color:#bc8a3e;font:600 15px 'Lora',Georgia,serif;margin:0 auto 10px}
-#story .bcn-mini-vinyl{display:block;width:31px;aspect-ratio:1;border-radius:50%;border:1px solid #c99b50;box-shadow:0 2px 5px #734b2655;background:radial-gradient(circle,#311a13 0 4%,#f3ce75 5% 15%,#a67131 16% 20%,transparent 21%),repeating-radial-gradient(circle,#251b18 0 2px,#625041 2.4px 3.2px,#251b18 3.8px 4.5px)}
+#story .bcn-letter-mini{margin:0 auto 12px}
+#story .bcn-letter-record{
+  position:relative;display:grid;place-items:center;isolation:isolate;
+  width:clamp(72px,12vw,94px);aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle at center,#211b19 0 1.2px,#3e3430 1.55px,#1b1716 2.15px,#292321 2.7px);
+  border:1.5px solid #ad7c3d;
+  box-shadow:0 5px 11px #54311647,0 0 0 2px #f2d69d,inset 0 0 0 3px #151313;
+  animation:bcn-letter-vinyl-spin 8s linear infinite;
+}
+#story .bcn-letter-record::before{
+  content:"";position:absolute;inset:3px;border-radius:50%;z-index:0;pointer-events:none;
+  background:conic-gradient(from 23deg,transparent 0deg,#f7dfab32 32deg,transparent 65deg,transparent 175deg,#e8c58c28 210deg,transparent 248deg,transparent 360deg);
+}
+#story .bcn-letter-record-label{
+  position:relative;z-index:1;width:51%;aspect-ratio:1;display:grid;place-items:center;
+  border-radius:50%;overflow:hidden;border:1px solid #b98438;
+  background:radial-gradient(circle at 33% 27%,#fff0bd,#e9c477 72%,#b47d37);
+  box-shadow:0 0 0 2px #151011,0 0 0 3px #9e743a;
+}
+#story .bcn-letter-logo{
+  position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;
+  border-radius:50%;display:none;
+}
+#story .bcn-letter-record-label.has-logo .bcn-letter-logo{display:block}
+#story .bcn-letter-record-label.has-logo .bcn-letter-logo-fallback{visibility:hidden}
+#story .bcn-letter-logo-fallback{font:700 9px/1.06 'Lora',Georgia,serif;text-align:center;color:#7f2727;letter-spacing:0}
+@keyframes bcn-letter-vinyl-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#story .bcn-letter-record{animation:none!important}}
 #story .bcn-letter-kicker{font:700 10px/1.5 'Be Vietnam Pro',Arial,sans-serif;letter-spacing:.17em;color:#9a6933}
 #story .bcn-letter h2{font:700 clamp(24px,4.3vw,35px)/1.32 'Lora',Georgia,serif;color:#4b2b20;margin:6px 0 0}
 #story .bcn-letter h2 em{font-weight:600;color:#8c2028}
@@ -2255,6 +2282,146 @@ body.bcn-stage-intro .music{visibility:hidden}
 @media(prefers-reduced-motion:reduce){
   .scroll-scrub-mask{-webkit-mask-image:none!important;mask-image:none!important}
   .scroll-scrub-opacity{opacity:1!important}
+}
+
+
+/* V6 · Mở màn Hồi Thanh: chuyển động ánh kim nhẹ, nốt nhạc và đĩa than nền. */
+#intro::after{
+  width:min(630px,90vw);
+  background:
+    repeating-radial-gradient(circle at center,transparent 0 9px,rgba(133,87,32,.07) 9px 10px,transparent 10px 16px),
+    conic-gradient(from 0deg,transparent 0deg,rgba(255,245,203,.17) 38deg,transparent 75deg,transparent 180deg,rgba(255,247,212,.15) 220deg,transparent 258deg);
+  opacity:.85;animation:bcn-intro-disc 36s linear infinite;
+}
+@keyframes bcn-intro-disc{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#intro .bcn-staff-glints path{
+ stroke-dasharray:12 120;stroke-dashoffset:16;opacity:0;
+ animation:bcn-staff-flow 6.5s linear infinite;
+}
+#intro .bcn-staff-glints path:nth-child(2){animation-delay:.07s}
+#intro .bcn-staff-glints path:nth-child(3){animation-delay:.14s}
+#intro .bcn-staff-glints path:nth-child(4){animation-delay:.21s}
+#intro .bcn-staff-glints path:nth-child(5){animation-delay:.28s}
+@keyframes bcn-staff-flow{
+ 0%,12%{stroke-dashoffset:16;opacity:0}
+ 20%{opacity:.8}
+ 55%{opacity:.8}
+ 67%,100%{stroke-dashoffset:-103;opacity:0}
+}
+#intro .bcn-intro-dust{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#intro .bcn-intro-dust i{
+ position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
+ border-radius:50%;background:#fff5ce;box-shadow:0 0 7px 1px #ffebaa;
+ opacity:0;animation:bcn-dust-float var(--d) ease-in-out var(--delay) infinite;
+}
+@keyframes bcn-dust-float{
+ 0%,100%{opacity:0;transform:translate3d(0,10px,0) scale(.5)}
+ 40%{opacity:.75}
+ 75%{opacity:.32;transform:translate3d(8px,-16px,0) scale(1)}
+}
+#intro .intro-stage{isolation:isolate}
+#intro .envelope{z-index:1}
+#intro .bcn-envelope-aura{
+ position:absolute;z-index:0;pointer-events:none;
+ width:min(88%,380px);height:77%;left:50%;top:50%;
+ border-radius:50%;transform:translate(-50%,-50%);
+ background:radial-gradient(ellipse,#fff9d5c0 0%,#ffe3a35c 40%,transparent 73%);
+ opacity:.35;
+ animation:bcn-aura-breathe 5s ease-in-out infinite;
+}
+@keyframes bcn-aura-breathe{50%{opacity:.78;transform:translate(-50%,-50%) scale(1.1)}}
+#intro .bcn-envelope-sheen{
+ position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none;border-radius:7px;
+}
+#intro .bcn-envelope-sheen::before{
+ content:"";position:absolute;inset:-20%;pointer-events:none;
+ background:linear-gradient(110deg,transparent 34%,#fff4ce18 43%,#fff8e2a8 49%,#ffeabe30 54%,transparent 64%);
+ transform:translateX(-115%);
+ animation:bcn-envelope-shine 6.8s ease-in-out infinite;
+}
+@keyframes bcn-envelope-shine{0%,20%{transform:translateX(-115%)}47%,100%{transform:translateX(115%)}}
+#intro .envelope.opened .bcn-envelope-sheen{opacity:0;animation:none;transition:opacity .16s}
+#intro .seal::after{
+ content:"";position:absolute;inset:1px;border-radius:50%;pointer-events:none;
+ background:conic-gradient(from 35deg,transparent 0deg,#fff2c86e 28deg,transparent 69deg,transparent 360deg);
+ opacity:.5;animation:bcn-seal-glint 5.6s linear infinite;
+}
+@keyframes bcn-seal-glint{to{transform:rotate(360deg)}}
+#intro .envelope.opened .seal{animation:bcn-seal-pop .38s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes bcn-seal-pop{
+ 0%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 40%{opacity:1;transform:translate(-50%,-64%) scale(1.12) rotate(-10deg)}
+ 100%{opacity:0;transform:translate(-50%,-108%) scale(.65) rotate(-25deg)}
+}
+#intro .bcn-envelope-notes{
+ position:absolute;inset:0;z-index:0;pointer-events:none;
+ --note-edge:clamp(85px,26vw,148px);
+}
+#intro .bcn-envelope-notes i{
+ position:absolute;top:56%;left:calc(50% + var(--side) * var(--note-edge));
+ font:400 clamp(15px,3vw,25px)/1 Georgia,serif;color:#fff4ca;
+ text-shadow:0 1px 2px #ad763a88,0 0 9px #ffe7a9;
+ opacity:0;transform:translate(-50%,-50%);
+ animation:bcn-note-float 7.4s ease-in-out var(--delay) infinite;
+}
+@keyframes bcn-note-float{
+ 0%,18%{opacity:0;transform:translate(-50%,-50%) scale(.7)}
+ 33%{opacity:.76}
+ 66%,100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1.12)}
+}
+#intro.opening .bcn-envelope-aura{animation:bcn-open-light 1.38s ease-out both}
+@keyframes bcn-open-light{
+ 0%{opacity:.3;transform:translate(-50%,-50%) scale(.75)}
+ 52%{opacity:1;transform:translate(-50%,-65%) scale(1.55)}
+ 100%{opacity:.75;transform:translate(-50%,-70%) scale(1.8)}
+}
+#intro.opening .bcn-envelope-notes{z-index:2}
+#intro.opening .bcn-envelope-notes i{animation:bcn-note-burst 1.1s ease-out var(--burst) both}
+@keyframes bcn-note-burst{
+ 0%{opacity:0;transform:translate(calc(-50% - var(--side) * 32px),-50%) scale(.6)}
+ 26%{opacity:1}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--dx) * 1.25),calc(-50% + var(--dy) * 1.5)) rotate(var(--r)) scale(1.3)}
+}
+#intro .open-btn{position:relative;isolation:isolate;overflow:hidden}
+#intro .open-btn::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(108deg,transparent 25%,#fff1b224 42%,#ffe9aa73 50%,transparent 70%);
+ transform:translateX(-110%);
+ animation:bcn-open-button-shine 5.7s ease-in-out 1s infinite;
+}
+@keyframes bcn-open-button-shine{0%,30%{transform:translateX(-110%)}58%,100%{transform:translateX(110%)}}
+#intro .open-btn span{display:inline-block;animation:bcn-star-pulse 3.8s ease-in-out infinite}
+@keyframes bcn-star-pulse{50%{opacity:.75;transform:scale(.83) rotate(16deg)}}
+#intro.hide .bcn-intro-dust,#intro.hide .bcn-envelope-notes{visibility:hidden}
+@media(max-width:520px){
+ #intro .bcn-envelope-notes{--note-edge:clamp(83px,26vw,116px)}
+ #intro .bcn-envelope-notes i{font-size:16px}
+ #intro .bcn-intro-dust i:nth-child(n+11){display:none}
+}
+@media(max-height:520px) and (min-width:540px){
+ #intro .bcn-envelope-notes{--note-edge:clamp(65px,14vw,112px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #intro::after,#intro .bcn-staff-glints path,#intro .bcn-intro-dust i,#intro .bcn-envelope-aura,
+ #intro .bcn-envelope-sheen::before,#intro .seal::after,#intro .envelope.opened .seal,
+ #intro .bcn-envelope-notes i,#intro .open-btn::before,#intro .open-btn span{animation:none!important}
+ #intro .bcn-envelope-notes,#intro .bcn-intro-dust,#intro .bcn-staff-glints{display:none}
+}
+
+
+/* V7 – Lời mời cô đọng theo bố cục thiệp, không theo văn phong email. */
+#story .bcn-letter .bcn-formal-invitation{max-width:590px;margin:0 auto;text-align:center}
+#story .bcn-letter .bcn-formal-invitation p{text-align:center;margin:0 auto 14px}
+#story .bcn-letter .bcn-formal-invitation .bcn-invite-address{max-width:540px}
+#story .bcn-invite-event{margin:18px auto 20px;padding:16px 6px 15px;border-top:1px solid #bf985c80;border-bottom:1px solid #bf985c80}
+#story .bcn-invite-event h3{font:700 clamp(21px,4vw,29px)/1.3 'Lora',Georgia,serif;letter-spacing:.025em;color:#6d2524;margin:0;text-align:center}
+#story .bcn-letter .bcn-formal-invitation .bcn-invite-theme{font:italic 700 clamp(25px,4.7vw,34px)/1.26 'Lora',Georgia,serif;color:#a36c30;margin:5px 0 0;text-align:center}
+#story .bcn-letter .bcn-formal-invitation .bcn-invite-meaning{max-width:530px}
+#story .bcn-letter .bcn-formal-invitation .bcn-invite-closing{max-width:530px;margin-bottom:0}
+@media(max-width:620px){
+ #story .bcn-invite-event{margin:13px auto 16px;padding:13px 3px}
+ #story .bcn-invite-event h3{font-size:clamp(18px,5.6vw,24px)}
+ #story .bcn-letter .bcn-formal-invitation p{margin-bottom:12px}
 }
 
 </style>
@@ -2338,24 +2505,27 @@ body.bcn-stage-intro .music{visibility:hidden}
 <audio id="music" src="./audio/nhac.mp4" loop preload="none" playsinline></audio>
 <button id="musicBtn" class="music" type="button" aria-label="Bật nhạc nền" aria-pressed="false"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="musicLabel">Bật nhạc</span></button>
 <div id="intro" role="dialog" aria-modal="true" aria-label="Phong bì thư mời Ban Chủ nhiệm">
-<div class="intro-golden-scenery" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="introCloudGrad"><stop stop-color="#fffdf0" stop-opacity=".87"/><stop offset=".65" stop-color="#fff4d4" stop-opacity=".55"/><stop offset="1" stop-color="#fff1d3" stop-opacity="0"/></radialGradient><linearGradient id="introRibbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9df" stop-opacity="0"/><stop offset=".5" stop-color="#fff7d7" stop-opacity=".9"/><stop offset="1" stop-color="#fff5d2" stop-opacity="0"/></linearGradient></defs><g class="clouds" fill="url(#introCloudGrad)"><ellipse cx="-40" cy="780" rx="220" ry="165"/><ellipse cx="50" cy="870" rx="200" ry="150"/><ellipse cx="130" cy="970" rx="240" ry="160"/><ellipse cx="230" cy="1050" rx="250" ry="180"/><ellipse cx="1020" cy="850" rx="240" ry="190"/><ellipse cx="920" cy="970" rx="240" ry="150"/><ellipse cx="800" cy="1050" rx="260" ry="170"/><ellipse cx="-70" cy="560" rx="125" ry="100"/><ellipse cx="1070" cy="650" rx="140" ry="120"/></g><g fill="none" stroke="url(#introRibbon)"><path d="M-60 890 Q300 820 530 880 T1070 720" stroke-width="2"/><path d="M-60 900 Q300 830 530 890 T1070 730" stroke-width="14" opacity=".19"/><path d="M-40 980 Q330 760 680 840 T1050 780" stroke-width="1.5"/></g><g class="music-staff" fill="none" stroke="#fff8df" stroke-width="1.15"><path d="M-60 230 C120 100 90 300 255 158 S380 35 450 45"/><path d="M-60 239 C120 109 90 309 255 167 S380 44 450 54"/><path d="M-60 248 C120 118 90 318 255 176 S380 53 450 63"/><path d="M-60 257 C120 127 90 327 255 185 S380 62 450 72"/><path d="M-60 266 C120 136 90 336 255 194 S380 71 450 81"/></g><g fill="#fff5d2" opacity=".65" font-family="Georgia,serif"><text x="63" y="183" font-size="34">♫</text><text x="190" y="205" font-size="26">♪</text><text x="316" y="99" font-size="34">♫</text><text x="901" y="280" font-size="32">♪</text><text x="930" y="650" font-size="29">♫</text></g></svg></div>
+<div class="intro-golden-scenery" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="introCloudGrad"><stop stop-color="#fffdf0" stop-opacity=".87"/><stop offset=".65" stop-color="#fff4d4" stop-opacity=".55"/><stop offset="1" stop-color="#fff1d3" stop-opacity="0"/></radialGradient><linearGradient id="introRibbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9df" stop-opacity="0"/><stop offset=".5" stop-color="#fff7d7" stop-opacity=".9"/><stop offset="1" stop-color="#fff5d2" stop-opacity="0"/></linearGradient></defs><g class="clouds" fill="url(#introCloudGrad)"><ellipse cx="-40" cy="780" rx="220" ry="165"/><ellipse cx="50" cy="870" rx="200" ry="150"/><ellipse cx="130" cy="970" rx="240" ry="160"/><ellipse cx="230" cy="1050" rx="250" ry="180"/><ellipse cx="1020" cy="850" rx="240" ry="190"/><ellipse cx="920" cy="970" rx="240" ry="150"/><ellipse cx="800" cy="1050" rx="260" ry="170"/><ellipse cx="-70" cy="560" rx="125" ry="100"/><ellipse cx="1070" cy="650" rx="140" ry="120"/></g><g fill="none" stroke="url(#introRibbon)"><path d="M-60 890 Q300 820 530 880 T1070 720" stroke-width="2"/><path d="M-60 900 Q300 830 530 890 T1070 730" stroke-width="14" opacity=".19"/><path d="M-40 980 Q330 760 680 840 T1050 780" stroke-width="1.5"/></g><g class="music-staff" fill="none" stroke="#fff8df" stroke-width="1.15"><path d="M-60 230 C120 100 90 300 255 158 S380 35 450 45"/><path d="M-60 239 C120 109 90 309 255 167 S380 44 450 54"/><path d="M-60 248 C120 118 90 318 255 176 S380 53 450 63"/><path d="M-60 257 C120 127 90 327 255 185 S380 62 450 72"/><path d="M-60 266 C120 136 90 336 255 194 S380 71 450 81"/></g><g class="bcn-staff-glints" fill="none" stroke="#fff9dd" stroke-width="2.4" stroke-linecap="round"><path d="M-60 230 C120 100 90 300 255 158 S380 35 450 45" pathLength="100"/><path d="M-60 239 C120 109 90 309 255 167 S380 44 450 54" pathLength="100"/><path d="M-60 248 C120 118 90 318 255 176 S380 53 450 63" pathLength="100"/><path d="M-60 257 C120 127 90 327 255 185 S380 62 450 72" pathLength="100"/><path d="M-60 266 C120 136 90 336 255 194 S380 71 450 81" pathLength="100"/></g><g fill="#fff5d2" opacity=".65" font-family="Georgia,serif"><text x="63" y="183" font-size="34">♫</text><text x="190" y="205" font-size="26">♪</text><text x="316" y="99" font-size="34">♫</text><text x="901" y="280" font-size="32">♪</text><text x="930" y="650" font-size="29">♫</text></g></svg></div>
+  <div class="bcn-intro-dust" aria-hidden="true"><i style="--x:8%;--y:18%;--s:2.2px;--d:5.8s;--delay:-0.5s"></i><i style="--x:17%;--y:34%;--s:3px;--d:7.1s;--delay:-3s"></i><i style="--x:7%;--y:58%;--s:3px;--d:8.2s;--delay:-5s"></i><i style="--x:13%;--y:80%;--s:2.2px;--d:7.4s;--delay:-2s"></i><i style="--x:23%;--y:12%;--s:2.5px;--d:6.4s;--delay:-1.3s"></i><i style="--x:26%;--y:86%;--s:2px;--d:7.6s;--delay:-4s"></i><i style="--x:82%;--y:14%;--s:3px;--d:6.2s;--delay:-1s"></i><i style="--x:92%;--y:29%;--s:2.5px;--d:7.5s;--delay:-3s"></i><i style="--x:84%;--y:44%;--s:2px;--d:8.3s;--delay:-6s"></i><i style="--x:93%;--y:67%;--s:3px;--d:6.7s;--delay:-1.4s"></i><i style="--x:82%;--y:79%;--s:2px;--d:8s;--delay:-4s"></i><i style="--x:70%;--y:89%;--s:2.5px;--d:7.3s;--delay:-3s"></i><i style="--x:57%;--y:6%;--s:2px;--d:7.1s;--delay:-2s"></i><i style="--x:42%;--y:93%;--s:2.5px;--d:8s;--delay:-5s"></i></div>
   <div class="intro-card">
     <div class="eyebrow intro-brand">ANTS HOUSE · 2026–2027</div>
     <div class="intro-stage">
+      <div class="bcn-envelope-aura" aria-hidden="true"></div><div class="bcn-envelope-notes" aria-hidden="true"><i style="--side:-1;--dx:-45px;--dy:-56px;--r:-17deg;--delay:-0.3s;--burst:0.000s">♪</i><i style="--side:1;--dx:43px;--dy:-76px;--r:15deg;--delay:-1.6s;--burst:0.065s">♫</i><i style="--side:-1;--dx:-60px;--dy:-91px;--r:-20deg;--delay:-3.4s;--burst:0.130s">♩</i><i style="--side:1;--dx:65px;--dy:-45px;--r:18deg;--delay:-4.9s;--burst:0.195s">♪</i><i style="--side:-1;--dx:-33px;--dy:-75px;--r:-14deg;--delay:-6.5s;--burst:0.260s">♫</i><i style="--side:1;--dx:35px;--dy:-91px;--r:14deg;--delay:-2.6s;--burst:0.325s">♩</i></div>
       <button class="envelope" id="openEnvelope" type="button" aria-label="Mở phong thư Hội Ngộ">
         <span class="envelope-back" aria-hidden="true"></span>
-        <span class="envelope-letter" aria-hidden="true"><span class="letter-monogram">Ants House</span><span class="letter-line"></span><span>THƯ MỜI HỘI NGỘ</span><small>KÍNH GỬI BAN CHỦ NHIỆM</small></span>
+        <span class="envelope-letter" aria-hidden="true"><span class="letter-monogram">Ants House</span><span class="letter-line"></span><span>THƯ MỜI HỘI NGỘ</span><small>THÂN GỬI BAN CHỦ NHIỆM</small></span>
         <span class="envelope-pocket" aria-hidden="true"></span>
         <span class="envelope-lid" aria-hidden="true"><span class="lid-face outer"></span><span class="lid-face inner"></span></span>
+        <span class="bcn-envelope-sheen" aria-hidden="true"></span>
         <span class="seal" aria-hidden="true"><span class="seal-brand">Ants<br>House</span></span>
       </button>
       <span class="intro-status" aria-live="polite">ĐANG MỞ THƯ MỜI · ✦</span>
     </div>
     <div class="intro-copy">
-      <h2 class="serif">Có một cuộc hẹn<br/><em>từ những ngày đã qua...</em></h2>
-      <p>Một lời mời trân trọng từ Ants House gửi đến Ban Chủ nhiệm.</p>
+      <h2 class="serif">Một lời mời trân trọng<br/><em>Một cuộc hẹn đầy ý nghĩa</em></h2>
+      <p>Ants House trân trọng kính mời Ban Chủ nhiệm cùng hiện diện trong dịp Hội Ngộ 2026–2027.</p>
       <button class="open-btn" id="openBtn" type="button">MỞ THƯ MỜI <span>✦</span></button>
-      <div class="hint">Chạm để mở · Âm nhạc và pháo hoa sẽ bắt đầu cùng lời mời</div>
+      <div class="hint">Chạm để mở thư và lắng nghe âm vang Hồi Thanh.</div>
       <div class="intro-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </div>
   </div>
@@ -2558,14 +2728,25 @@ body.bcn-stage-intro .music{visibility:hidden}
 <section hidden class="story" id="story" aria-labelledby="bcnLetterTitle">
     <div class="wrap center">
       <article class="invitation-letter-card bcn-letter">
-        <div class="bcn-letter-mini" aria-hidden="true"><span class="bcn-mini-vinyl"></span><span>♪</span><span class="bcn-mini-vinyl"></span></div>
+        <div class="bcn-letter-mini">
+          <div class="bcn-letter-record" role="img" aria-label="Đĩa than xoay mang logo Ants House">
+            <div class="bcn-letter-record-label">
+              <span class="bcn-letter-logo-fallback" aria-hidden="true">Ants<br>House</span>
+              <img class="bcn-letter-logo" alt="" decoding="async">
+            </div>
+          </div>
+        </div>
         <div class="bcn-letter-kicker">THƯ MỜI</div>
-        <h2 id="bcnLetterTitle">Kính gửi <em>Ban Chủ nhiệm</em></h2>
+        <h2 id="bcnLetterTitle">Thân gửi <em>Ban Chủ nhiệm</em></h2>
         <div class="bcn-letter-rule" aria-hidden="true"><span></span>✦<span></span></div>
-        <div class="bcn-letter-body">
-          <p>Hội Ngộ 2026 – 2027 với chủ đề <strong>Hồi Thanh</strong> là dịp để các thế hệ thành viên Ants House cùng gặp gỡ, ôn lại những kỷ niệm và tiếp nối những giá trị đã cùng nhau xây dựng.</p>
-          <p>Thay mặt Ants House, Như Ngọc trân trọng kính mời Ban Chủ nhiệm đến tham dự chương trình. Sự hiện diện của anh chị và các bạn sẽ là niềm vui và nguồn động viên quý báu đối với Nhà.</p>
-          <p>Rất mong được đón tiếp Ban Chủ nhiệm trong buổi gặp gỡ này.</p>
+        <div class="bcn-letter-body bcn-formal-invitation">
+          <p class="bcn-invite-address">Thay mặt đại gia đình Nhà 1 – Ants House, Như Ngọc trân trọng kính mời Ban Chủ nhiệm đến tham dự</p>
+          <div class="bcn-invite-event">
+            <h3>HỘI NGỘ 2026 – 2027</h3>
+            <p class="bcn-invite-theme">Hồi Thanh</p>
+          </div>
+          <p class="bcn-invite-meaning">Một dịp để các thế hệ thành viên Nhà Kiến cùng ôn lại những kỷ niệm, lắng nghe âm vang của những ngày đã qua và tiếp nối hành trình phía trước.</p>
+          <p class="bcn-invite-closing">Sự hiện diện của Ban Chủ nhiệm sẽ là niềm vinh hạnh và nguồn động viên quý báu đối với Nhà.</p>
         </div>
         <div class="bcn-letter-end">
           <div class="letter-film-end" aria-hidden="true">
@@ -2846,6 +3027,11 @@ function loadOriginalImage(img,filename){
 }
 const closingPhoto=document.querySelector('[data-anh="camOn"]');if(closingPhoto)loadOriginalImage(closingPhoto,'11-cam-on.jpg');
 const logo=document.querySelector('.footer-logo-image');if(logo){logo.removeAttribute('onerror');loadOriginalImage(logo,'logo.PNG');logo.addEventListener('error',()=>{if(logo.hidden)logo.parentElement.classList.add('logo-unavailable')});}
+const letterLogo=document.querySelector('.bcn-letter-logo');
+if(letterLogo){
+  letterLogo.addEventListener('load',()=>letterLogo.parentElement.classList.add('has-logo'));
+  loadOriginalImage(letterLogo,'logo.PNG');
+}
 const ScrollReveal = (() => {
   // Scroll scrub: chỉ dùng vị trí viewport hiện tại. Không có timer, không có cờ "đã hiện".
   // Khung lớn được mở dần theo vùng nhìn thấy, không làm sáng toàn khung cùng lúc.
