@@ -1725,6 +1725,28 @@ body.music-playing #thanks-sec .mb-art-halo{animation:thanksBoxGlow 3s ease-in-o
 @keyframes htTonearmShadow { 0%,12%,87%,100% { opacity:.65; transform:translate(5px,7px); } 32%,65% { opacity:.3; transform:translate(1px,2px); } }
 @media(max-width:640px) { .hero .ht-tonearm { transform-box:view-box; transform-origin:0px 0px; transform:translate(730px,515px) rotate(35deg); } }
 @media(prefers-reduced-motion:reduce) { .hero .ht-tonearm-swing { animation:none!important; transform:rotate(22deg); } .hero .ht-tonearm-shadow { animation:none!important; } }
+
+/* RSVP V4 — câu hỏi hậu cần và tải ảnh QR, không thay đổi các khung khác. */
+#rsvp .rsvp-details{border:0;padding:0;margin:0;min-width:0}
+#rsvp .rsvp-details-title{display:block;width:100%;text-align:center;font-size:.72rem;letter-spacing:.12em;color:#8b1d24;font-weight:800;padding:10px 8px 16px}
+#rsvp .rsvp-optional{font-weight:400;font-size:.75rem;color:#795637}
+#rsvp .rsvp-private-hint{font-size:.72rem;color:#795637;line-height:1.6;margin:8px 0 0}
+#rsvp #rsvpArrivalOtherWrap{margin-top:14px;padding:12px;border:1px dashed #c69a58;border-radius:10px;background:#fff4dc}
+#rsvp #rsvpArrivalOtherWrap label,#rsvp .rsvp-time-title{font-size:.82rem;font-weight:700;color:#7d1821}
+#rsvp #rsvpPhone{font-size:16px}
+#rsvp .rsvp-time-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;margin-top:10px}
+#rsvp .rsvp-time-part{display:flex;flex-direction:column;gap:5px;min-width:0}
+#rsvp .rsvp-time-part label{margin:0;font-size:.73rem;color:#795637}
+#rsvp .rsvp-time-part select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;min-height:48px;padding:10px 30px 10px 10px;border:1px solid #bd9253;border-radius:8px;background:#fffdf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%238f1d22' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center/16px;color:#41291a;font:inherit;font-size:16px;cursor:pointer;box-shadow:inset 0 1px 4px #7d522310}
+#rsvp .rsvp-time-part select:focus-visible{outline:2px solid #b87a38;outline-offset:2px}
+#rsvp .rsvp-time-colon{align-self:end;display:grid;place-items:center;min-height:48px;color:#8f1d22;font-weight:800}
+#rsvp .rsvp-time-preview{font-size:.77rem;color:#7d1821;font-weight:700;margin:9px 0 0}
+@media(max-width:360px){#rsvp .rsvp-time-grid{gap:6px}#rsvp .rsvp-time-part select{padding-left:7px;padding-right:22px;background-position:right 4px center}}
+#rsvp .rsvp-qr-actions a:focus-visible{outline:2px solid #b9792b;outline-offset:3px}
+#rsvp .rsvp-qr-actions{display:grid;gap:8px;margin-top:12px}
+#rsvp .rsvp-qr-download{display:block;background:linear-gradient(135deg,#a32930,#741724);border:1px solid #d7ab60;color:#fff4de;border-radius:9px;padding:10px 7px;font-weight:800;font-size:.78rem;text-decoration:none;cursor:pointer}
+#rsvp .rsvp-qr-open{font-size:.74rem;color:#7b401e;text-decoration:underline;text-underline-offset:3px}
+
 </style>
 <style>
 
@@ -2220,8 +2242,8 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
       <span class="intro-status" aria-live="polite">ĐANG MỞ THƯ MỜI · ✦</span>
     </div>
     <div class="intro-copy">
-      <h2 class="serif">Có một cuộc hẹn<br/><em>muốn gửi đến anh/chị</em></h2>
-      <p>Một phong thư nhỏ từ đại gia đình Ants House đang chờ anh/chị mở.</p>
+      <h2 class="serif">Có một cuộc hẹn<br/><em>từ những ngày đã qua...</em></h2>
+      <p>Một lời mời nhỏ, gửi đến những người đã từng cùng Ants House tạo nên những điều thật đẹp.</p>
       <button class="open-btn" id="openBtn" type="button">MỞ THƯ MỜI <span>✦</span></button>
       <div class="hint">Chạm để mở · Âm nhạc và pháo hoa sẽ bắt đầu cùng lời mời</div>
       <div class="intro-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -2479,7 +2501,7 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
 
         <!-- Lời mời hiện ra sau khi cào xong -->
         <div aria-hidden="true" class="hero-message" id="heroMessage">
-          <p>Ngọn lửa kỷ niệm đã bùng sáng! Giờ anh/chị hãy mở thư mời để cùng xem trọn vẹn cuộc hẹn của đại gia đình Ants House nhé.</p>
+          <p>Có những âm thanh tưởng chừng đã lắng lại theo thời gian, nhưng chỉ cần gặp lại những người năm ấy, mọi ký ức dường như lại được ngân vang.</p>
           <button class="open-btn" id="readInviteBtn" type="button">ĐỌC THƯ MỜI CHI TIẾT <span>↓</span></button>
         </div>
       </div>
@@ -2521,7 +2543,7 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
         <div class="letter-flourish" aria-hidden="true"><span>✦</span><svg class="ant-icon"><use href="#ants-ant"/></svg><span>✦</span></div>
         <div class="h3-row">
           <span class="h3-orn" aria-hidden="true">✦</span>
-          <h3>Thương mời anh/chị về chung vui!</h3>
+          <h3>Thương mời anh chị và các bạn về chung vui!</h3>
           <span class="h3-orn" aria-hidden="true">✦</span>
         </div>
         <div class="letter-music-band" aria-hidden="true">
@@ -2549,16 +2571,16 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
             <g class="ht-letter-note-flow"><g opacity="0" color="#9a651e"><animateMotion path="M266 30 C279 28 290 15 321 8" dur="4.4s" begin="-4.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.68;1" calcMode="linear"/><animate attributeName="opacity" values="0;.94;.88;0;0" keyTimes="0;.12;.44;.68;1" dur="4.4s" begin="-4.4s" repeatCount="indefinite"/><g transform="scale(0.89)"><use href="#htNotePair"/></g></g><g opacity="0" color="#b38335"><animateMotion path="M254 28 C243 15 231 20 205 5" dur="4.4s" begin="-3.3s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.68;1" calcMode="linear"/><animate attributeName="opacity" values="0;.94;.88;0;0" keyTimes="0;.12;.44;.68;1" dur="4.4s" begin="-3.3s" repeatCount="indefinite"/><g transform="scale(0.86)"><use href="#htNoteSingle"/></g></g><g opacity="0" color="#a67428"><animateMotion path="M268 33 C287 40 306 24 340 11" dur="4.4s" begin="-2.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.68;1" calcMode="linear"/><animate attributeName="opacity" values="0;.94;.88;0;0" keyTimes="0;.12;.44;.68;1" dur="4.4s" begin="-2.2s" repeatCount="indefinite"/><g transform="scale(0.86)"><use href="#htNoteDouble"/></g></g><g opacity="0" color="#a67428"><animateMotion path="M252 31 C235 35 221 19 188 10" dur="4.4s" begin="-1.1s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.68;1" calcMode="linear"/><animate attributeName="opacity" values="0;.94;.88;0;0" keyTimes="0;.12;.44;.68;1" dur="4.4s" begin="-1.1s" repeatCount="indefinite"/><g transform="scale(0.78)"><use href="#htNotePair"/></g></g></g>
           </svg>
         </div>
-        <p class="letter-intro">Dành cho các anh/chị, các bạn và tất cả những mảnh ghép đã làm nên thanh xuân của Ants House.</p>
+        <p class="letter-intro">Thời gian vẫn luôn tiếp nối, mỗi người cũng dần có cho mình những hành trình riêng. Có những gương mặt chúng ta vẫn gặp mỗi ngày, cũng có những người đã lâu chưa có dịp ngồi lại cùng nhau. Thế nhưng, những câu chuyện, tiếng cười và khoảnh khắc từng trải qua tại Ants House vẫn luôn mang một ý nghĩa rất riêng.</p>
         <div class="invitation-quote">
           <svg class="ant-icon quote-ant" aria-hidden="true"><use href="#ants-ant"/></svg>
           <svg class="ant-icon quote-ant qb" aria-hidden="true"><use href="#ants-ant"/></svg>
           <span class="quote-note qn-tl" aria-hidden="true">♪</span>
           <span class="quote-note qn-br" aria-hidden="true">♫</span>
-          “Một năm nữa lại qua, Ants House thân mời anh/chị về chung vui tại chương trình Hội Ngộ 2026 – 2027. Nơi những câu chuyện cũ được kể lại và ngọn lửa nhiệt huyết tiếp tục được truyền trao.”
+          “Hồi” là dịp để nhìn lại những điều đã qua. “Thanh” là những âm vang còn đọng lại trong mỗi người, dù thời gian có đổi thay.
         </div>
-        <p>Có thể chúng ta đã có những ngày thật bận rộn với công việc, những lịch trình riêng và cả những hành trình mới. Có người vẫn đang đồng hành mỗi ngày, có người đã rẽ sang một ngã đường khác, nhưng những kỷ niệm tại Ants House vẫn luôn là một phần thật đẹp.</p>
-        <p>Sự hiện diện của anh/chị chính là niềm vui lớn nhất để ngày hội ngộ thêm trọn vẹn và ấm áp.</p>
+        <p>Với chủ đề <strong>Hồi Thanh</strong>, Hội Ngộ năm nay là dịp để các thế hệ thành viên Ants House cùng gặp gỡ, sẻ chia những câu chuyện đã qua và tiếp tục kết nối trên những chặng đường mới.</p>
+        <p>Ants House trân trọng mời các anh chị và các bạn dành một chút thời gian trở về, để chúng ta cùng có một buổi gặp mặt thật vui vẻ, gần gũi và đáng nhớ.</p>
         <div class="letter-film-end" aria-hidden="true">
           <svg viewBox="0 0 520 96" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs><linearGradient id="htFootGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75461b"/><stop offset=".28" stop-color="#d2a65a"/><stop offset=".52" stop-color="#f1d493"/><stop offset=".72" stop-color="#a66d31"/><stop offset="1" stop-color="#865422"/></linearGradient><linearGradient id="htGlass" x1="0" x2="1"><stop stop-color="#bc9257" stop-opacity=".18"/><stop offset=".27" stop-color="#fffdf5" stop-opacity=".85"/><stop offset=".5" stop-color="#e4c795" stop-opacity=".1"/><stop offset=".78" stop-color="#fffaf0" stop-opacity=".7"/><stop offset="1" stop-color="#b78945" stop-opacity=".22"/></linearGradient><linearGradient id="htFootLine"><stop stop-color="#a77336" stop-opacity="0"/><stop offset=".35" stop-color="#bc9255"/><stop offset="1" stop-color="#a77336"/></linearGradient></defs>
@@ -2596,9 +2618,9 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
     </div>
 
     <div class="wrap timeline">
-      <article class="moment reveal"><b><span class="m-note" aria-hidden="true">♪</span>01 · REMEMBER</b><h3>Những ngày đã qua</h3><p>Từ những lần gặp gỡ đầu tiên đến những hoạt động, tiếng cười và kỷ niệm mà mỗi người vẫn giữ cho riêng mình.</p></article>
-      <article class="moment reveal"><b><span class="m-note" aria-hidden="true">♫</span>02 · RECONNECT</b><h3>Những người trở lại</h3><p>Có những nơi chỉ cần bước qua một lần đã thành thanh xuân. Ants House vẫn ở đây, giữ nguyên những ký ức cũ và chờ ngày ta ngồi lại cùng nhau.</p></article>
-      <article class="moment reveal"><b><span class="m-note" aria-hidden="true">♪</span>03 · PASS THE TORCH</b><h3>Truyền trao ngọn lửa</h3><p>Gặp lại nhau không chỉ để kể chuyện cũ, mà còn để tiếp thêm ngọn lửa nhiệt huyết cho những chặng đường phía trước.</p></article>
+      <article class="moment reveal"><b><span class="m-note" aria-hidden="true">♪</span>01 · REMEMBER</b><h3>Những ngày đã qua</h3><p>Từ buổi gặp đầu tiên đến những lần cùng nhau chuẩn bị hoạt động, mỗi khoảnh khắc đều góp một nốt nhạc vào hành trình của Ants House.</p></article>
+      <article class="moment reveal"><b><span class="m-note" aria-hidden="true">♫</span>02 · RECONNECT</b><h3>Những người trở lại</h3><p>Dù đã lâu chưa gặp, vẫn có những câu chuyện chỉ cần nhắc lại là cả nhà cùng bật cười. Hội Ngộ là dịp để nối lại những câu chuyện ấy.</p></article>
+      <article class="moment reveal"><b><span class="m-note" aria-hidden="true">♪</span>03 · PASS THE TORCH</b><h3>Truyền trao ngọn lửa</h3><p>Gặp lại nhau để chia sẻ những điều mới, trao nhau kinh nghiệm và tiếp thêm nhiệt huyết cho các thế hệ thành viên tiếp theo.</p></article>
     </div>
   </section>
 
@@ -2737,7 +2759,7 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
     <div class="wrap center reveal">
       <div class="eyebrow">SAVE THE DATE</div>
       <h2 class="section-title">Vậy thì, <em>hẹn gặp nhau nhé!</em></h2>
-      <p class="lead">Một cuộc hẹn sẽ trọn vẹn hơn khi có đủ những gương mặt thân quen. Ants House mong được đón tiếp anh/chị.</p>
+      <p class="lead">Một cuộc hẹn sẽ trọn vẹn hơn khi có đủ những gương mặt thân quen. Ants House mong được đón tiếp các anh chị và các bạn.</p>
 
       <div class="event-panel map-card" id="eventMapCard" role="link" tabindex="0" aria-label="Bấm để mở vị trí Angel Coffee trên Google Maps trong tab mới">
         <div class="retro-ticket-head"><span class="retro-record" aria-hidden="true"><i></i></span><div class="eyebrow">ANTS HOUSE PRESENTS</div><h3>HỘI NGỘ 2026–2027</h3><div class="retro-ticket-sub"><svg class="retro-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 23V6l15-3v16M12 11l15-3"/><ellipse cx="8" cy="24" rx="4" ry="3"/><ellipse cx="23" cy="20" rx="4" ry="3"/></svg> HẸN NHAU NGÀY TRỞ VỀ <svg class="retro-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 23V6l15-3v16M12 11l15-3"/><ellipse cx="8" cy="24" rx="4" ry="3"/><ellipse cx="23" cy="20" rx="4" ry="3"/></svg></div></div>
@@ -2802,7 +2824,7 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
     <div class="wrap center">
       <div class="eyebrow">DRESS CODE</div>
       <h2 class="section-title">Gợi ý màu <em>ngày hội ngộ</em></h2>
-      <p class="lead">Ba gam màu chủ đạo tạo nên sự giao thoa tinh tế giữa nét tươi mới và vẻ trang nhã. Anh/chị có thể tham khảo bảng màu dưới đây cho trang phục ngày hội ngộ nhé.</p>
+      <p class="lead">Ba gam màu chủ đạo tạo nên sự giao thoa tinh tế giữa nét tươi mới và vẻ trang nhã. Mọi người có thể tham khảo bảng màu dưới đây để lựa chọn trang phục cho ngày hội ngộ nhé.</p>
       <div class="dress-card"><div class="retro-swatch-head"><span>THE REUNION PALETTE</span><strong>Ba sắc màu, một cuộc hẹn</strong><div class="retro-rule" aria-hidden="true"><i></i><span>✦</span><i></i></div></div>
         <!-- ĐỔI MÀU DRESS CODE: sửa --sw trên từng dress-item bên dưới. Tên màu sửa trong b và small. -->
         <div class="dress-grid">
@@ -2819,12 +2841,12 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
   <section class="rsvp-section" id="rsvp-section">
     <div class="wrap center reveal">
       <div class="eyebrow">A LITTLE REPLY FROM YOU</div>
-      <h2 class="section-title">Anh/chị sẽ <em>đến chứ?</em></h2>
+      <h2 class="section-title">Mọi người sẽ <em>đến chứ?</em></h2>
       <p class="lead">Tụi mình rất mong được biết ai sẽ có mặt trong ngày gặp lại.</p>
 
       <div class="arch"><img loading="eager" decoding="async" data-anh="xacNhan" alt="Ảnh Ants House"></div><form id="rsvp" class="ants-rsvp">
-  <div class="rsvp-intro"><div class="retro-reply-stamp" aria-hidden="true"><svg class="retro-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="2"/><path d="m4 8 12 10L28 8M4 24l8-8m16 8-8-8"/></svg></div><span>ANTS HOUSE · HỘI NGỘ</span><h4>Hẹn gặp bạn tại Hội Ngộ!</h4><p>Vui lòng xác nhận để ban tổ chức chuẩn bị chu đáo.</p><small><b>*</b> Thông tin bắt buộc</small></div>
-  <div class="rsvp-draft" id="rsvpDraftPanel"><div><strong id="rsvpDraftTitle">Tự động lưu bản nháp</strong><p id="rsvpDraftStatus" role="status" aria-live="polite">Thông tin được giữ trên trình duyệt này tối đa 24 giờ. Bạn có thể quay lại bất cứ lúc nào nhé.</p></div><button type="button" id="rsvpClearDraft" hidden>Xóa bản nháp</button></div>
+  <div class="rsvp-intro"><div class="retro-reply-stamp" aria-hidden="true"><svg class="retro-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="2"/><path d="m4 8 12 10L28 8M4 24l8-8m16 8-8-8"/></svg></div><span>ANTS HOUSE · HỘI NGỘ</span><h4>Cuộc hẹn này có bạn chứ?</h4><p>Để Ban Tổ chức có thể chuẩn bị chu đáo về không gian, số lượng người tham dự và công tác đón tiếp, các anh chị và các bạn vui lòng dành ít phút hoàn thành phần xác nhận bên dưới nhé. <br/><strong>Mỗi lời hồi âm đều rất đáng quý!</strong></p><small><b>*</b> Thông tin bắt buộc</small></div>
+  <div class="rsvp-draft" id="rsvpDraftPanel"><div><strong id="rsvpDraftTitle">Tự động lưu bản nháp</strong><p id="rsvpDraftStatus" role="status" aria-live="polite">Thông tin nhập (kể cả số điện thoại và giờ dự kiến đến) được giữ trên trình duyệt này tối đa 24 giờ. Hãy xóa bản nháp nếu dùng thiết bị chung.</p></div><button type="button" id="rsvpClearDraft" hidden>Xóa bản nháp</button></div>
   <ol class="rsvp-steps" aria-label="Tiến trình xác nhận 3 bước">
     <li class="rsvp-step active" data-step="1"><span class="rsvp-step-no">1</span><span class="rsvp-step-label">Họ và tên</span></li>
     <li class="rsvp-step-line" aria-hidden="true"></li>
@@ -2835,7 +2857,14 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
   <div class="rsvp-question"><label for="rsvpName">01 · Họ và tên <b>*</b></label><input id="rsvpName" name="name" required maxlength="80" autocomplete="name" placeholder="Nhập họ và tên của bạn"></div>
   <fieldset class="rsvp-question locked" id="rsvpRoleField" disabled><legend>02 · Bạn là <b>*</b></legend><div class="rsvp-options"><label><input type="radio" name="role" value="Thành viên" required><span>Thành viên</span></label><label><input type="radio" name="role" value="Cựu thành viên" required><span>Cựu thành viên</span></label></div><p class="rsvp-lock-note">🔒 Bước 2 đang khóa: vui lòng nhập họ và tên ở bước 1 trước đã nhé.</p></fieldset>
   <fieldset class="rsvp-question locked" id="rsvpAttendField" disabled><legend>03 · Bạn có tham dự không? <b>*</b></legend><div class="rsvp-options"><label><input type="radio" name="attend" value="Sẽ tham dự" required><span>Mình sẽ tham dự</span></label><label><input type="radio" name="attend" value="Tiếc quá" required><span>Tiếc quá, mình không thể tham dự</span></label></div><p class="rsvp-lock-note">🔒 Bước 3 đang khóa: vui lòng chọn vai trò ở bước 2 trước nhé.</p></fieldset>
-  <fieldset id="rsvpPayment" class="rsvp-question rsvp-payment" hidden disabled><legend>04 · Xác nhận đóng phí <b>*</b></legend>
+  <!-- Chỉ hỏi thông tin hậu cần khi khách xác nhận tham dự. -->
+  <fieldset id="rsvpDetails" hidden disabled class="rsvp-details">
+    <legend class="rsvp-details-title">♪ THÔNG TIN ĐỂ BTC CHUẨN BỊ</legend>
+    <div class="rsvp-question"><label for="rsvpPhone">04 · Số điện thoại liên hệ <b>*</b></label><input type="tel" id="rsvpPhone" name="phone" required maxlength="24" autocomplete="tel" inputmode="tel" placeholder="Nhập số điện thoại của bạn"><p class="rsvp-private-hint">Chỉ dùng để liên hệ về chương trình; không hiển thị công khai.</p></div>
+    <fieldset class="rsvp-question"><legend>05 · Bạn đã có phương tiện di chuyển chưa? <b>*</b></legend><div class="rsvp-options"><label><input type="radio" name="transport" value="Đã có phương tiện" required><span>Mình đã có phương tiện</span></label><label><input type="radio" name="transport" value="Cần BTC hỗ trợ" required><span>Chưa có, mình cần BTC hỗ trợ</span></label></div></fieldset>
+    <fieldset class="rsvp-question"><legend>06 · Bạn có thể có mặt lúc 17h00 ngày 26/12/2026 không? <b>*</b></legend><div class="rsvp-options"><label><input type="radio" name="arrival" value="Đúng giờ" required><span>Mình sẽ có mặt đúng giờ</span></label><label><input type="radio" name="arrival" value="Khác" required><span>Mình sẽ đến vào khung giờ khác</span></label></div><div id="rsvpArrivalOtherWrap" hidden><div class="rsvp-time-title" id="rsvpArrivalTimeTitle">06.1 · Bạn dự kiến sẽ đến lúc mấy giờ? <b>*</b></div><div class="rsvp-time-grid" role="group" aria-labelledby="rsvpArrivalTimeTitle"><div class="rsvp-time-part"><label for="rsvpArrivalHour">Giờ (24h)</label><select id="rsvpArrivalHour" name="arrivalHour" disabled aria-describedby="rsvpArrivalHint"><option value="">Chọn giờ</option><option value="00">00 giờ</option><option value="01">01 giờ</option><option value="02">02 giờ</option><option value="03">03 giờ</option><option value="04">04 giờ</option><option value="05">05 giờ</option><option value="06">06 giờ</option><option value="07">07 giờ</option><option value="08">08 giờ</option><option value="09">09 giờ</option><option value="10">10 giờ</option><option value="11">11 giờ</option><option value="12">12 giờ</option><option value="13">13 giờ</option><option value="14">14 giờ</option><option value="15">15 giờ</option><option value="16">16 giờ</option><option value="17">17 giờ</option><option value="18">18 giờ</option><option value="19">19 giờ</option><option value="20">20 giờ</option><option value="21">21 giờ</option><option value="22">22 giờ</option><option value="23">23 giờ</option></select></div><span class="rsvp-time-colon" aria-hidden="true">:</span><div class="rsvp-time-part"><label for="rsvpArrivalMinute">Phút</label><select id="rsvpArrivalMinute" name="arrivalMinute" disabled aria-describedby="rsvpArrivalHint"><option value="">Chọn phút</option><option value="00">00 phút</option><option value="01">01 phút</option><option value="02">02 phút</option><option value="03">03 phút</option><option value="04">04 phút</option><option value="05">05 phút</option><option value="06">06 phút</option><option value="07">07 phút</option><option value="08">08 phút</option><option value="09">09 phút</option><option value="10">10 phút</option><option value="11">11 phút</option><option value="12">12 phút</option><option value="13">13 phút</option><option value="14">14 phút</option><option value="15">15 phút</option><option value="16">16 phút</option><option value="17">17 phút</option><option value="18">18 phút</option><option value="19">19 phút</option><option value="20">20 phút</option><option value="21">21 phút</option><option value="22">22 phút</option><option value="23">23 phút</option><option value="24">24 phút</option><option value="25">25 phút</option><option value="26">26 phút</option><option value="27">27 phút</option><option value="28">28 phút</option><option value="29">29 phút</option><option value="30">30 phút</option><option value="31">31 phút</option><option value="32">32 phút</option><option value="33">33 phút</option><option value="34">34 phút</option><option value="35">35 phút</option><option value="36">36 phút</option><option value="37">37 phút</option><option value="38">38 phút</option><option value="39">39 phút</option><option value="40">40 phút</option><option value="41">41 phút</option><option value="42">42 phút</option><option value="43">43 phút</option><option value="44">44 phút</option><option value="45">45 phút</option><option value="46">46 phút</option><option value="47">47 phút</option><option value="48">48 phút</option><option value="49">49 phút</option><option value="50">50 phút</option><option value="51">51 phút</option><option value="52">52 phút</option><option value="53">53 phút</option><option value="54">54 phút</option><option value="55">55 phút</option><option value="56">56 phút</option><option value="57">57 phút</option><option value="58">58 phút</option><option value="59">59 phút</option></select></div></div><input type="hidden" hidden id="rsvpArrivalOther" name="arrivalOther" disabled><p class="rsvp-time-preview" id="rsvpArrivalPreview" aria-live="polite" hidden></p><p class="rsvp-private-hint" id="rsvpArrivalHint">Bấm vào từng ô để chọn giờ và phút (ví dụ: 17 giờ 30 phút), giúp BTC thuận tiện sắp xếp và đón tiếp bạn nhé.</p></div></fieldset>
+  </fieldset>
+  <fieldset id="rsvpPayment" class="rsvp-question rsvp-payment" hidden disabled><legend>07 · Xác nhận đóng phí <b>*</b></legend>
     <div class="rsvp-pay-summary">
       <div class="rsvp-pay-title">CHI PHÍ THAM DỰ HỘI NGỘ</div>
       <p id="rsvpPaymentDescription" class="rsvp-payment-description"></p>
@@ -2854,17 +2883,17 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
     <div class="rsvp-transfer">
       <span class="rsvp-transfer-label">Nội dung chuyển khoản</span>
       <div class="rsvp-transfer-guide" style="font-size:14px;line-height:1.6;color:#79502e;margin-bottom:12px">
-        <strong>Cú pháp:</strong> HỌ VÀ TÊN KHÔNG DẤU + HOI NGO 2026 2027
+        <strong>Cú pháp:</strong> HỌ VÀ TÊN KHÔNG DẤU + HOI NGO 2026 GEN...
       </div>
       <div style="border-top:1px solid #e5c18a;padding-top:12px">
         <span class="rsvp-transfer-label">Ví dụ nội dung chuyển khoản</span>
-        <div class="rsvp-transfer-row"><strong id="rsvpTransferText">NGUYEN VAN A HOI NGO 2026 2027</strong><button id="rsvpCopyTransfer" type="button">Sao chép mẫu</button></div>
-        <small><strong style="color:#931923;font-size:inherit">Lưu ý:</strong> <strong>Vui lòng thay NGUYEN VAN A bằng họ và tên không dấu của bạn và kiểm tra đúng cú pháp trước khi chuyển khoản để ban tổ chức thuận tiện đối soát nhé.</strong></small>
+        <div class="rsvp-transfer-row"><strong id="rsvpTransferText">NGUYEN VAN A HOI NGO 2026 GEN17</strong><button id="rsvpCopyTransfer" type="button">Sao chép mẫu</button></div>
+        <small><strong style="color:#931923;font-size:inherit">Lưu ý:</strong> <strong>Vui lòng thay NGUYEN VAN A bằng họ và tên không dấu của bạn kèm theo thêm đời Nhà trưởng vào sau GEN... và kiểm tra đúng cú pháp trước khi chuyển khoản để BTC thuận tiện đối soát nhé.</strong></small>
         <span id="rsvpCopyStatus" class="rsvp-copy-status" role="status" aria-live="polite"></span>
       </div>
     </div>
     <p id="rsvpPayInstruction">Quét mã QR, kiểm tra người nhận và số tiền trước khi chuyển khoản, sau đó tải ảnh minh chứng bên dưới.</p>
-    <figure class="rsvp-qr"><img loading="eager" decoding="async" id="rsvpQr" alt="Mã QR thu tiền Hội Ngộ"><figcaption>Mã QR chuyển khoản</figcaption></figure><p id="rsvpQrError" hidden role="alert">Chưa tải được mã QR. Vui lòng liên hệ ban tổ chức trước khi thanh toán.</p>
+    <figure class="rsvp-qr"><img loading="eager" decoding="async" id="rsvpQr" alt="Mã QR thu tiền Hội Ngộ"><figcaption>Mã QR chuyển khoản</figcaption><div class="rsvp-qr-actions" id="rsvpQrActions" hidden><a id="rsvpDownloadQr" class="rsvp-qr-download" download="QR-Hoi-Ngo-Ants-House.jpg">↓ Tải mã QR về máy</a><a id="rsvpOpenQr" class="rsvp-qr-open" target="_blank" rel="noopener noreferrer">Mở ảnh QR gốc ↗</a></div><p class="rsvp-private-hint" id="rsvpQrSaveHint" hidden>Trên điện thoại, nếu nút tải chỉ mở ảnh, hãy nhấn giữ ảnh và chọn Lưu ảnh.</p></figure><p id="rsvpQrError" hidden role="alert">Chưa tải được mã QR. Vui lòng liên hệ ban tổ chức trước khi thanh toán.</p>
     <label class="rsvp-proof-label" for="rsvpProof">Ảnh minh chứng chuyển khoản <b>*</b></label>
     <label class="rsvp-upload" for="rsvpProof"><span class="rsvp-upload-icon" aria-hidden="true">↑</span><strong>Chọn ảnh minh chứng</strong><small>JPG, PNG, WEBP · tối đa 10 MB</small><input type="file" id="rsvpProof" accept="image/jpeg,image/png,image/webp"></label>
     <div id="rsvpPreview" class="rsvp-preview" hidden><img decoding="async" id="rsvpPreviewImage" alt="Ảnh minh chứng đã chọn"><div><span id="rsvpFileName"></span><button type="button" id="rsvpRemove" class="rsvp-remove">Xóa ảnh</button></div></div>
@@ -2881,8 +2910,8 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
   <section class="ants-wish-sec reveal" id="wishes-sec">
     <div class="wrap center">
       <div class="eyebrow">LỜI NHẮN GỬI NHAU</div>
-      <h2 class="section-title">Vài lời <em>gửi Ants House</em></h2>
-      <p class="lead">Để lại một lời chúc nhỏ cho đại gia đình trước ngày hội ngộ nhé.</p>
+      <h2 class="section-title">Gửi lại <em>một chút âm vang</em></h2>
+      <p class="lead">Một lời chúc, một câu chuyện cũ hay đơn giản là vài điều chưa có dịp nói. Hãy để lại đôi dòng dành cho Ants House, để những âm vang của ngày hôm nay còn được lưu giữ về sau.</p>
       <div class="wishes" id="wishes"></div><form id="wish"><div class="retro-post-head"><div><span>POSTCARD · 2026–2027</span><strong>Gửi một chút yêu thương</strong></div><div class="retro-post-stamp" aria-hidden="true"><svg class="retro-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28 4 16C-3 6 10 0 16 10 22 0 35 6 28 16Z"/></svg><small>ANTS HOUSE</small></div></div><label>Tên của bạn<input name="name" required maxlength="80"></label>Ai sẽ thấy lời nhắn này?<div class="pick"><label><input type="radio" name="show" value="Tất cả mọi người" checked><span>Tất cả mọi người</span></label><label><input type="radio" name="show" value="Chỉ ban tổ chức"><span>Chỉ ban tổ chức</span></label></div><label>Lời nhắn<textarea name="text" required maxlength="1000" rows="4"></textarea></label><button class="btn solid">Gửi lời chúc</button><p role="status"></p></form>
     </div>
   </section>
@@ -2914,8 +2943,8 @@ footer .footer-house-logo {background:radial-gradient(circle at 35% 30%,#f8e2a2,
       <div class="float-deco" aria-hidden="true">
         <span class="fd1">✦</span><span class="fd2">♡</span><span class="fd3">♡</span><span class="fd4">✦</span>
       </div>
-      <p><svg class="ant-icon thanks-ant" aria-hidden="true"><use href="#ants-ant"/></svg>Sự hiện diện của bạn là niềm vui của cả Ants House.</p>
-      <p class="script">Once an Ant, always a part of the family.</p>
+      <p><svg class="ant-icon thanks-ant" aria-hidden="true"><use href="#ants-ant"/></svg>Mỗi người là một nốt nhạc riêng, nhưng khi gặp lại nhau, chúng ta vẫn có thể tạo nên một giai điệu mang tên Ants House.</p>
+      <p class="script">Hẹn gặp lại những người đã làm nên những ngày thật đẹp!</p>
       <svg class="script-flourish" viewBox="0 0 220 12" aria-hidden="true"><path d="M4 6 Q55 1 110 6 T216 6" fill="none" stroke="#f2c36b" stroke-width="1.4" stroke-linecap="round"/><circle cx="110" cy="6" r="2.4" fill="#f2c36b"/></svg>
       <div class="music-box-wrap music-box-art" aria-hidden="true">
         <div class="mb-stage">
@@ -3465,10 +3494,10 @@ setInterval(updateCountdown, 1000);
 
 // 7. RSVP + LỜI CHÚC: LOGIC NGUYÊN BẢN TỪ INDEX1, CHỈ CHỈNH ĐƯỜNG DẪN ẢNH
 const APP_CONFIG = {
-  paymentDescription: `Chi phí tham gia chương trình **Hội Ngộ** là **... đồng/người**, **bao gồm:
+  paymentDescription: `Chi phí tham gia chương trình **Hội Ngộ** là **1xx.000 đồng/người**, **đã bao gồm:
   - Chi phí nước uống.
-  - Chi phí Tăng 2 sau chương trình.**`,
-  transferSuffix: 'HOI NGO 2026 2027',
+  - Chi phí ăn uống sau chương trình.**`,
+  transferSuffix: 'HOI NGO 2026 GEN',
   apiUrl: 'https://script.google.com/macros/s/AKfycbxmzWlK16y6GkpaeoKck35M56Xo7OUgBRDqE51w4w51EacLpCDgKhc75byk27TXbPyJHg/exec'
 };
 // Đường dẫn ảnh lấy nguyên từ file index1 (thư mục ./ANH đặt cạnh file HTML)
@@ -3495,11 +3524,25 @@ document.querySelectorAll('.polaroid img').forEach(img => {
 (() => {
   const qr = document.getElementById('rsvpQr');
   if (!qr) return;
+  const actions = document.getElementById('rsvpQrActions');
+  const download = document.getElementById('rsvpDownloadQr');
+  const open = document.getElementById('rsvpOpenQr');
+  const hint = document.getElementById('rsvpQrSaveHint');
+  qr.addEventListener('load', () => {
+    qr.hidden = false; document.getElementById('rsvpQrError').hidden = true;
+    download.href = qr.currentSrc || qr.src; open.href = download.href;
+    // Download gốc cùng tên miền; ảnh fallback khác tên miền có thể được mở thay vì tải.
+    if (new URL(download.href, location.href).origin !== location.origin) {
+      download.target = '_blank'; download.rel = 'noopener noreferrer';
+    } else { download.removeAttribute('target'); }
+    actions.hidden = false; hint.hidden = false;
+  });
   qr.addEventListener('error', () => {
     const err = document.getElementById('rsvpQrError');
     if (err) err.hidden = false;
-    qr.hidden = true;
+    qr.hidden = true; actions.hidden = true; hint.hidden = true;
   });
+  [download,open].forEach(a=>a.addEventListener('click', () => saveMapReturn('rsvpPayment')));
   qr.src = APP_ANH.qr;
 })();
 
@@ -3512,6 +3555,30 @@ document.querySelectorAll('.polaroid img').forEach(img => {
   let url = '', requestId = '', busy = false;
   const status = (text, state = '') => { msg.textContent = text; msg.dataset.state = state; };
   const yes = () => form.querySelector('input[name=attend]:checked')?.value === 'Sẽ tham dự';
+  const details = $('rsvpDetails'), phone = $('rsvpPhone'), arrivalOther = $('rsvpArrivalOther');
+  const arrivalHour = $('rsvpArrivalHour'), arrivalMinute = $('rsvpArrivalMinute'), arrivalPreview = $('rsvpArrivalPreview');
+  function updateArrivalTime() {
+    const h = arrivalHour.value, m = arrivalMinute.value;
+    arrivalOther.value = h !== '' && m !== '' ? h + ':' + m : '';
+    arrivalPreview.hidden = !arrivalOther.value || arrivalOther.disabled;
+    arrivalPreview.textContent = arrivalOther.value ? 'Giờ dự kiến đến: ' + arrivalOther.value : '';
+  }
+  [arrivalHour, arrivalMinute].forEach(el => {
+    el.addEventListener('change', () => { updateArrivalTime(); saveDraft(); });
+  });
+  const normalizePhone = v => String(v||'').replace(/[\s().-]/g, '');
+  function refreshDetails() {
+    const attending = yes() && !!nameField.value.trim() && !!rsvpSelected('role');
+    details.hidden = !attending; details.disabled = !attending;
+    const other = attending && rsvpSelected('arrival') === 'Khác';
+    $('rsvpArrivalOtherWrap').hidden = !other;
+    arrivalOther.disabled = !other;
+    [arrivalHour, arrivalMinute].forEach(el => { el.disabled = !other; el.required = other; });
+    updateArrivalTime();
+    if (!attending) phone.setCustomValidity('');
+  }
+  phone.addEventListener('input', () => phone.setCustomValidity(''));
+
 
   // Chỉ in đậm bằng **...**, không chèn HTML
   const feeDescription = $('rsvpPaymentDescription');
@@ -3558,20 +3625,21 @@ document.querySelectorAll('.polaroid img').forEach(img => {
       el.classList.toggle('active', !flags[i][0] && flags[i][1]);
     });
   }
-  nameField.addEventListener('input', refreshRsvpSteps);
+  nameField.addEventListener('input', () => { refreshRsvpSteps(); sync(); });
   form.addEventListener('change', e => { if (e.target.name === 'role' || e.target.name === 'attend') refreshRsvpSteps(); });
   refreshRsvpSteps();
 
   function clearProof() { if (url) URL.revokeObjectURL(url); url = ''; proof.value = ''; proof.setCustomValidity(''); preview.hidden = true; $('rsvpPreviewImage').removeAttribute('src'); }
   function sync() {
-    const attending = yes();
+    const attending = yes() && !!nameField.value.trim() && !!rsvpSelected('role');
+    refreshDetails();
     pay.hidden = !attending; pay.disabled = !attending;
     proof.required = attending; proof.disabled = !attending;
     $('rsvpAbsent').hidden = form.querySelector('input[name=attend]:checked')?.value !== 'Tiếc quá';
     if (!attending) clearProof();
     copyStatus.textContent = '';
   }
-  form.addEventListener('change', e => { requestId = ''; if (e.target.name === 'attend') sync(); });
+  form.addEventListener('change', e => { requestId = ''; if (['attend','role'].includes(e.target.name)) sync(); else if (e.target.name === 'arrival') refreshDetails(); });
   form.addEventListener('input', () => { if (!busy) requestId = ''; });
 
   proof.addEventListener('change', () => {
@@ -3610,13 +3678,17 @@ document.querySelectorAll('.polaroid img').forEach(img => {
     if (!nameField.value.trim()) { status('Bước 1/3 — Bạn chưa nhập họ và tên. Vui lòng điền ô đầu tiên rồi tiếp tục nhé.'); nameField.focus(); nameField.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (!rsvpSelected('role')) { status('Bước 2/3 — Bạn chưa chọn vai trò: Thành viên hay Cựu thành viên.'); roleField.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (!rsvpSelected('attend')) { status('Bước 3/3 — Bạn chưa chọn mình sẽ tham dự hay không.'); attendField.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (yes()) {
+      phone.setCustomValidity(/^\+?[0-9]{8,15}$/.test(normalizePhone(phone.value)) ? '' : 'Vui lòng nhập số điện thoại hợp lệ (8–15 chữ số).');
+      updateArrivalTime();
+    }
     if (!form.reportValidity()) return;
     const data = Object.fromEntries(new FormData(form));
     if (!APP_CONFIG.apiUrl) { status('Chưa cấu hình đường dẫn Apps Script. Vui lòng báo ban tổ chức.'); return; }
     if (yes() && !proof.files.length) { status('Vui lòng tải ảnh minh chứng.'); return; }
 
     busy = true; btn.disabled = true;
-    const controls = Array.from(form.querySelectorAll('input')).filter(x => !x.disabled);
+    const controls = Array.from(form.querySelectorAll('input,textarea,select')).filter(x => !x.disabled);
     const attending = yes(); const selectedFile = proof.files[0];
     controls.forEach(x => x.disabled = true);
     $('rsvpRemove').disabled = true;
@@ -3624,12 +3696,20 @@ document.querySelectorAll('.polaroid img').forEach(img => {
     status('Đang xử lý, vui lòng không đóng trang.');
     try {
       if (!requestId) requestId = globalThis.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2);
-      const payload = { type: 'rsvp', name: data.name.trim(), role: data.role, attend: data.attend, requestId };
-      if (attending) payload.proof = await encode(selectedFile);
+      const payload = { type: 'rsvp', name: data.name.trim(), role: data.role, attend: data.attend, requestId, rsvpSchema: 4 };
+      // Không gửi dữ liệu tới phiên bản cũ (có thể báo thành công nhưng bỏ mất câu hỏi mới).
+      const schemaUrl = new URL(APP_CONFIG.apiUrl); schemaUrl.searchParams.set('rsvpSchema', '4');
+      const check = await fetch(schemaUrl.href, {cache:'no-store'});
+      const capability = await check.json();
+      if (!check.ok || capability.rsvpSchema !== 4 || capability.ready !== true) throw Error('Hệ thống đăng ký chưa được cập nhật. Vui lòng báo BTC; bản nháp vẫn được giữ.');
+      if (attending) {
+        Object.assign(payload,{phone:normalizePhone(data.phone),transport:data.transport,arrival:data.arrival,arrivalOther:data.arrival==='Khác'?(data.arrivalOther||'').trim():''});
+        payload.proof = await encode(selectedFile);
+      }
       const response = await fetch(APP_CONFIG.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(payload), redirect: 'follow' });
       if (!response.ok) throw Error('Máy chủ chưa phản hồi thành công.');
       const result = await response.json();
-      if (!result.ok) throw Error(result.message || 'Máy chủ chưa xác nhận.');
+      if (!result.ok || result.rsvpSchema !== 4) throw Error(result.message || 'Máy chủ chưa xác nhận lưu đủ dữ liệu.');
       if (attending) form.dispatchEvent(new Event('ants-rsvp-confirmed'));
       form.reset(); clearProof(); requestId = ''; clearDraftStorage(); sync(); refreshRsvpSteps();
       if (typeof fireworksVolley === 'function') fireworksVolley(3, 0.25, 0.5);
@@ -3639,7 +3719,7 @@ document.querySelectorAll('.polaroid img').forEach(img => {
     } finally {
       controls.forEach(x => x.disabled = false);
       $('rsvpRemove').disabled = false;
-      busy = false; btn.disabled = false; btn.textContent = 'Gửi xác nhận'; sync();
+      busy = false; btn.disabled = false; btn.textContent = 'Gửi xác nhận'; refreshRsvpSteps(); sync();
     }
   };
 
@@ -3657,8 +3737,8 @@ document.querySelectorAll('.polaroid img').forEach(img => {
     const name = nameField.value, role = selected('role'), attend = selected('attend');
     if (!name.trim() && !role && !attend) { clearDraftStorage(); return; }
     try {
-      localStorage.setItem(draftKey, JSON.stringify({ name, role, attend, updated: Date.now() }));
-      draftMessage('Đã lưu bản nháp', 'Bạn có thể chuyển sang ứng dụng ngân hàng rồi quay lại. Bản nháp được giữ tối đa 24 giờ trên trình duyệt này; ảnh minh chứng không được lưu khi tải lại trang.', true);
+      localStorage.setItem(draftKey, JSON.stringify({ name, role, attend, phone:attend==='Sẽ tham dự'?phone.value:'', transport:attend==='Sẽ tham dự'?selected('transport'):'', arrival:attend==='Sẽ tham dự'?selected('arrival'):'', arrivalOther:attend==='Sẽ tham dự'&&selected('arrival')==='Khác'?arrivalOther.value:'', arrivalHour:attend==='Sẽ tham dự'&&selected('arrival')==='Khác'?arrivalHour.value:'', arrivalMinute:attend==='Sẽ tham dự'&&selected('arrival')==='Khác'?arrivalMinute.value:'', updated: Date.now() }));
+      draftMessage('Đã lưu bản nháp', 'Bạn có thể chuyển sang ứng dụng ngân hàng rồi quay lại. Bản nháp (kể cả số điện thoại và giờ dự kiến đến) được giữ tối đa 24 giờ trên trình duyệt này; ảnh minh chứng không được lưu khi tải lại trang. Nếu dùng thiết bị chung, hãy xóa bản nháp khi xong.', true);
     } catch {
       draftMessage('Chưa thể lưu bản nháp', 'Trình duyệt không cho lưu dữ liệu. Hãy giữ tab này mở khi chuyển khoản.', true);
     }
@@ -3668,19 +3748,25 @@ document.querySelectorAll('.polaroid img').forEach(img => {
     try { data = JSON.parse(localStorage.getItem(draftKey) || 'null'); } catch { return false; }
     if (!data || !Number.isFinite(data.updated) || Date.now() - data.updated > draftTTL || Date.now() < data.updated - 60000) { if (data) clearDraftStorage(); return false; }
     nameField.value = typeof data.name === 'string' ? data.name.slice(0, 80) : '';
-    for (const key of ['role', 'attend']) for (const radio of form.querySelectorAll('input[name="' + key + '"]')) radio.checked = radio.value === data[key];
+    phone.value = typeof data.phone === 'string' ? data.phone.slice(0,24) : '';
+    // Chuyển giờ từ bản nháp V4 cũ nếu nhận diện được; nếu không, khách chọn lại.
+    const oldTime = typeof data.arrivalOther === 'string' ? data.arrivalOther.trim().match(/^(?:khoảng\s+)?(\d{1,2})\s*[:h]\s*(\d{2})$/i) : null;
+    const validOldTime = oldTime && +oldTime[1] < 24 && +oldTime[2] < 60;
+    arrivalHour.value = validOldTime ? oldTime[1].padStart(2,'0') : (/^(?:[01]\d|2[0-3])$/.test(data.arrivalHour || '') ? data.arrivalHour : '');
+    arrivalMinute.value = validOldTime ? oldTime[2] : (/^[0-5]\d$/.test(data.arrivalMinute || '') ? data.arrivalMinute : '');
+    for (const key of ['role', 'attend','transport','arrival']) for (const radio of form.querySelectorAll('input[name="' + key + '"]')) radio.checked = radio.value === data[key];
     if (!nameField.value.trim() && !selected('role') && !selected('attend')) { clearDraftStorage(); return false; }
     sync(); refreshRsvpSteps();
     draftMessage('Đã khôi phục bản nháp', 'Thông tin của bạn vẫn ở đây. Nếu đã chuyển khoản, hãy chọn ảnh minh chứng rồi gửi xác nhận.', true);
     return true;
   }
-  form.addEventListener('input', e => { if (e.target.name === 'name') saveDraft(); });
-  form.addEventListener('change', e => { if (['role', 'attend'].includes(e.target.name)) saveDraft(); });
+  form.addEventListener('input', e => { if (['name','phone'].includes(e.target.name)) saveDraft(); });
+  form.addEventListener('change', e => { if (['role','attend','transport','arrival'].includes(e.target.name)) saveDraft(); });
   draftClear.addEventListener('click', () => { if (busy) return; form.reset(); clearProof(); requestId = ''; clearDraftStorage(); sync(); refreshRsvpSteps(); status('Đã xóa bản nháp.'); });
   sync(); refreshRsvpSteps();
   if (restoreDraft()) {
     const target = yes() ? pay : form;
-    requestAnimationFrame(() => requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant', block: 'start' })));
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (!readMapReturn()) target.scrollIntoView({ behavior: 'instant', block: 'start' }); }));
   }
 })();
 
@@ -4006,14 +4092,14 @@ startCelebrationLoop();
 // Chỉ lưu tiến trình giao diện, không lưu thông tin đăng ký/thanh toán.
 const MAP_RETURN_KEY = 'ants-house-map-return-v1:' + location.pathname;
 const MAP_RETURN_TTL = 30 * 60 * 1000;
-function saveMapReturn() {
+function saveMapReturn(anchorId = 'eventMapCard') {
   const hero = document.querySelector('.hero');
-  const anchor = document.getElementById('eventMapCard');
+  const anchor = document.getElementById(anchorId);
   if (!hero || !hero.classList.contains('scratch-completed') ||
       document.querySelector('main').classList.contains('hero-gated') ||
       openedCards.size !== memoryCards.length || !anchor) return;
   const state = {
-    version: 1, at: Date.now(), y: window.scrollY,
+    version: 1, at: Date.now(), y: window.scrollY, anchorId,
     anchorTop: anchor.getBoundingClientRect().top,
     flipped: memoryCards.map(card => card.classList.contains('is-flipped')),
     music: musicRequested && !manualPaused
@@ -4046,7 +4132,7 @@ function restoreMapReturn() {
   if (!state) return;
   const intro = document.getElementById('intro');
   const hero = document.querySelector('.hero');
-  const anchor = document.getElementById('eventMapCard');
+  const anchor = document.getElementById(state.anchorId === 'rsvpPayment' ? 'rsvpPayment' : 'eventMapCard');
   if (!intro || !hero || !anchor) return;
   // Khôi phục trực tiếp trạng thái đã hoàn thành, không chạy lại hoạt cảnh hay pháo hoa.
   intro.classList.add('hide');
