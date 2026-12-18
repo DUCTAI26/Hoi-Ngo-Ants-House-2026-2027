@@ -415,7 +415,7 @@ button { font: inherit; cursor: pointer; }
 #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
 .scratch-instruction { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); margin-top: 12px; font-weight: 700; }
 
-/* Chủ đề HỒI THANH: sóng âm (thanh nhạc) + kỷ niệm (nhật ký, tim, sao) */
+/* Tên chương trình HỒI THANH: sóng âm (thanh nhạc) + kỷ niệm (nhật ký, tim, sao) */
 .wave-row { display: flex; align-items: flex-end; gap: 3px; height: 13px; }
 .wave-row span { width: 3px; border-radius: 2px; background: var(--crimson); transform-origin: bottom; animation: eqBar 1.15s ease-in-out infinite; }
 .wave-row span:nth-child(1) { height: 6px; animation-delay: 0s; }
@@ -2424,6 +2424,64 @@ body.bcn-stage-intro .music{visibility:hidden}
  #story .bcn-letter .bcn-formal-invitation p{margin-bottom:12px}
 }
 
+
+/* HỘI NGỘ – cuộn tự nhiên, kết quả compositing nhẹ và nhất quán */
+html{scroll-behavior:auto!important}
+.ht-native-reveal{opacity:var(--ht-reveal-opacity,1)!important;translate:0 var(--ht-reveal-offset,0px);transition-property:none!important}
+.ht-native-reveal:focus-within,.ht-native-reveal.memory-flip-card:hover{opacity:1!important;translate:none!important}
+.perf-offscreen,.perf-offscreen *,.perf-offscreen::before,.perf-offscreen::after,.perf-offscreen *::before,.perf-offscreen *::after{
+ animation-play-state:paused!important;will-change:auto!important
+}
+/* Khi người đọc đang vuốt, không để canvas/vật trang trí cạnh tranh GPU. */
+html.ht-reading-motion .golden-scenery .clouds,
+html.ht-reading-motion .letter-disc-spin,
+html.ht-reading-motion .ht-sand,
+html.ht-reading-motion .photo-grid::before,
+html.ht-reading-motion .memory-glint::before,
+html.ht-reading-motion .memory-emblem,
+html.ht-reading-motion .memory-front-eq i,
+html.ht-reading-motion .memory-back .mb-note,
+html.ht-reading-motion .timeline-road::before,
+html.ht-reading-motion .retro-ticket-head::after,
+html.ht-reading-motion .retro-record i,
+html.ht-reading-motion .rv-event-day::after,
+html.ht-reading-motion .rv-live-action::after,
+html.ht-reading-motion .swatch-ring,
+html.ht-reading-motion .swatch-shirt,
+html.ht-reading-motion .retro-reply-stamp,
+html.ht-reading-motion .retro-post-stamp .retro-icon,
+html.ht-reading-motion .thanks-fx *,
+html.ht-reading-motion .mb-body-sway,
+html.ht-reading-motion .mb-notes span,
+html.ht-reading-motion .mb-art-halo,
+html.ht-reading-motion .hero .record-rotor,
+html.ht-reading-motion .hero .record-note-upright,
+html.ht-reading-motion .hero .record-note-shine,
+html.ht-reading-motion .hero .ht-tonearm-swing,
+html.ht-reading-motion .hero .ht-tonearm-shadow{
+ animation-play-state:paused!important
+}
+#celebrationCanvas{opacity:1;transition:opacity .22s ease}
+html.ht-reading-motion #celebrationCanvas{opacity:.24}
+@media(prefers-reduced-motion:reduce){.ht-native-reveal{opacity:1!important;translate:none!important}#celebrationCanvas{transition:none}}
+/* Font nội dung lời mời thống nhất. Giữ kích thước và nhấn đậm của tiêu đề riêng. */
+#story .invitation-letter-card{
+ font-family:'Lora',Georgia,'Times New Roman',serif;
+}
+#story .invitation-letter-card > p,
+#story .invitation-letter-card > .invitation-quote,
+#story .bcn-letter .bcn-letter-body > p{
+ font-family:'Lora',Georgia,'Times New Roman',serif!important;
+ font-size:clamp(.96rem,2.05vw,1.06rem)!important;
+ line-height:1.85!important;
+ font-style:normal!important;
+ font-weight:400!important;
+ letter-spacing:normal!important;
+}
+#story .invitation-letter-card > .invitation-quote{font-weight:600!important}
+#story .invitation-letter-card > p strong,#story .bcn-letter-body > p strong{font-weight:700}
+
+
 </style>
 </head>
 <body class="bcn-stage-intro">
@@ -3032,95 +3090,130 @@ if(letterLogo){
   letterLogo.addEventListener('load',()=>letterLogo.parentElement.classList.add('has-logo'));
   loadOriginalImage(letterLogo,'logo.PNG');
 }
-const ScrollReveal = (() => {
-  // Scroll scrub: chỉ dùng vị trí viewport hiện tại. Không có timer, không có cờ "đã hiện".
-  // Khung lớn được mở dần theo vùng nhìn thấy, không làm sáng toàn khung cùng lúc.
-  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const supportsMask = typeof CSS !== 'undefined' &&
-    (CSS.supports('mask-image','linear-gradient(black,transparent)') ||
-     CSS.supports('-webkit-mask-image','linear-gradient(black,transparent)'));
-  const selectors = [
-    '#bcnMain > section > .wrap.center > *',
-    '#thanks-sec > .thanks-artwork',
-    '#thanks-sec > .thanks-original-photo',
-    '#thanks-sec > .thanks-panel',
-    '#bcnMain > footer > *'
-  ];
-  const states = [...new Set(document.querySelectorAll(selectors.join(',')))].map(el=>({el,mode:'clear',value:''}));
-  const clamp = (n,lo,hi)=>Math.max(lo,Math.min(hi,n));
-  let frame=0;
-  function apply(state,mode,value=''){
-    if(state.mode===mode && state.value===value)return;
-    const el=state.el;
-    if(state.mode!==mode){
-      el.classList.toggle('scroll-scrub-mask',mode==='mask');
-      el.classList.toggle('scroll-scrub-opacity',mode==='opacity');
-      if(mode!=='mask')el.style.removeProperty('--scrub-mask');
-      if(mode!=='opacity')el.style.removeProperty('--scrub-opacity');
+const ScrollReveal=(()=>{
+  const root=document.documentElement,main=document.querySelector('main');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canTranslate=typeof CSS!=='undefined'&&CSS.supports('translate','0 1px');
+  // Không chồng hiệu ứng cha/con, không làm mờ các ô nhập, liên kết hoặc nút.
+  const selectors=[
+    'main > section > .wrap > .eyebrow','main > section > .wrap > .section-title',
+    'main > section > .wrap > .lead','main > section > .wrap > .title-orn',
+    'main > section > .wrap > .ant-trail','main > section > .wrap > .memory-flip-hint',
+    'main > section > .wrap > .calendar-hint',
+    '.invitation-letter-card > .letter-vintage-head','.invitation-letter-card > .letter-badge',
+    '.invitation-letter-card > .h3-row','.invitation-letter-card > p',
+    '.invitation-letter-card > .invitation-quote','.invitation-letter-card > .letter-film-end',
+    '.invitation-letter-card > .letter-sign','.bcn-letter > .bcn-letter-mini',
+    '.bcn-letter > .bcn-letter-kicker','.bcn-letter > h2','.bcn-letter > .bcn-letter-rule',
+    '.bcn-letter-body > *','.bcn-letter-end > *',
+    '.timeline > .moment','.photo-grid > .memory-flip-card','.memory-ending > *',
+    '.calendar-shell','.event-panel > .retro-ticket-head','.event-grid > .event-item',
+    '.event-panel > .event-note','.timeline-road > .j-stop > .j-node',
+    '.timeline-road > .j-stop > .polaroid','.timeline-road > .j-stop > .j-note',
+    '.dress-card > .retro-swatch-head','.dress-grid > *','.dress-card > .dress-note',
+    '#rsvp-section > .wrap > .arch','#rsvp > .rsvp-intro','#rsvp > .rsvp-steps',
+    '#wish > .retro-post-head','#thanks-sec > .thanks-artwork',
+    '#thanks-sec > .thanks-original-photo','#thanks-sec > .thanks-panel > p',
+    '#thanks-sec > .thanks-panel > .music-box-wrap','#thanks-sec > .thanks-panel > .thanks-cassette',
+    'main > footer > *'
+  ].join(',');
+  const nodes=[...new Set(document.querySelectorAll(selectors))],nodeSet=new Set(nodes);
+  const states=nodes.filter(el=>{
+    for(let p=el.parentElement;p;p=p.parentElement)if(nodeSet.has(p))return false;
+    return true;
+  }).map(el=>({el,offset:0,alpha:1,top:0,bottom:0,visible:false,
+    move:canTranslate&&!el.matches('.memory-flip-card,.calendar-shell,.thanks-artwork,.thanks-original-photo')}));
+  let frame=0,needsLayout=true,vh=1,maxY=0,travel=23,scrolling=false,idleTimer=0;
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const ease=x=>x*x*(3-2*x);
+  // Chỉ đo tọa độ thật khi layout thay đổi. Không đọc kích thước từng phần tử lúc cuộn.
+  function measure(){
+    needsLayout=false;vh=Math.max(1,window.innerHeight||root.clientHeight);
+    travel=window.innerWidth<768?17:23;
+    const sy=window.scrollY||0;maxY=Math.max(0,root.scrollHeight-vh);
+    for(const s of states){
+      const r=s.el.getBoundingClientRect();
+      s.visible=!!(r.width&&r.height);
+      s.top=r.top+sy-s.offset;s.bottom=r.bottom+sy-s.offset;
     }
-    if(mode==='mask')el.style.setProperty('--scrub-mask',value);
-    if(mode==='opacity')el.style.setProperty('--scrub-opacity',value);
-    state.mode=mode;state.value=value;
+  }
+  function apply(s,p){
+    p=Math.round(p*1000)/1000;
+    if(p>=.999){
+      if(s.alpha!==1||s.offset!==0){
+        s.el.classList.remove('ht-native-reveal');
+        s.el.style.removeProperty('--ht-reveal-opacity');s.el.style.removeProperty('--ht-reveal-offset');
+      }
+      s.alpha=1;s.offset=0;return;
+    }
+    const a=Math.round((.025+.975*p)*1000)/1000;
+    const y=s.move?Math.round(travel*(1-p)*10)/10:0;
+    if(s.alpha===a&&s.offset===y)return;
+    if(s.alpha===1&&s.offset===0)s.el.classList.add('ht-native-reveal');
+    if(s.alpha!==a)s.el.style.setProperty('--ht-reveal-opacity',String(a));
+    if(s.offset!==y)s.el.style.setProperty('--ht-reveal-offset',y+'px');
+    s.alpha=a;s.offset=y;
   }
   function paint(){
     frame=0;
-    if(media.matches){states.forEach(s=>apply(s,'clear'));return;}
-    const visual=window.visualViewport;
-    const viewportTop=visual?Math.max(0,visual.offsetTop):0;
-    const vh=Math.max(1,visual?.height || window.innerHeight);
-    const viewportBottom=viewportTop+vh;
-    const docHeight=Math.max(vh,document.documentElement.scrollHeight);
-    const scrollTop=Math.max(0,window.scrollY+viewportTop);
-    // Không làm mờ nội dung đầu/cuối trang khi không còn đủ khoảng cuộn.
-    const reach=Math.min(104,Math.max(52,vh*.135),vh*.28);
-    const edgeTop=Math.min(reach,scrollTop);
-    const edgeBottom=Math.min(reach,Math.max(0,docHeight-scrollTop-vh));
-    const focal=document.activeElement;
-    // Đọc toàn bộ kích thước trước khi viết CSS. Không dịch chuyển hoặc đổi kích thước.
-    const changes=states.map(state=>{
-      const r=state.el.getBoundingClientRect();
-      if(!r.height||!r.width || (focal&&focal!==document.body&&state.el.contains(focal)))return [state,'clear',''];
-      if(r.bottom<=viewportTop||r.top>=viewportBottom)return [state,'opacity','0'];
-      // Heading/đoạn ngắn mờ dần theo mức độ đi vào màn hình.
-      if(r.height<=140 || !supportsMask){
-        const range=Math.min(reach,Math.max(26,r.height*.86));
-        const enter=edgeBottom===0?1:clamp((viewportBottom-r.top)/Math.min(range,edgeBottom),0,1);
-        const exit=edgeTop===0?1:clamp((r.bottom-viewportTop)/Math.min(range,edgeTop),0,1);
-        const p=Math.min(enter,exit);
-        return p>=.999?[state,'clear','']:[state,'opacity',p.toFixed(3)];
-      }
-      // Khung thư, bản đồ, form: chỉ dải sát mép màn hình hiện dần.
-      // Mỗi điểm dừng gradient được tính từ tọa độ pixel tại chính frame này.
-      // Cuộn ngược thì mặt nạ đi ngược; các phần đã vào giữa màn hình luôn rõ.
-      if(r.top>=viewportTop+edgeTop&&r.bottom<=viewportBottom-edgeBottom)return [state,'clear',''];
-      const t0=viewportTop-r.top,t1=t0+edgeTop;
-      const b1=viewportBottom-r.top,b0=b1-edgeBottom;
-      const px=n=>n.toFixed(2)+'px';
-      const value='linear-gradient(to bottom, transparent '+px(t0)+', #000 '+px(t1)+', #000 '+px(b0)+', transparent '+px(b1)+')';
-      return [state,'mask',value];
-    });
-    changes.forEach(([state,mode,value])=>apply(state,mode,value));
+    if(needsLayout)measure();
+    if(reduce.matches){for(const s of states)apply(s,1);return;}
+    const y=window.scrollY||0,bottom=y+vh,rest=Math.max(0,maxY-y);
+    // Giữ đủ nét ở cuối trang, kể cả điểm dừng 6 ảnh chưa mở.
+    const start=bottom-Math.min(vh*.025,rest);
+    const finish=bottom-Math.min(vh*.30,rest);
+    const span=Math.max(1,start-finish),focus=document.activeElement;
+    for(const s of states){
+      if(!s.visible){apply(s,1);continue;}
+      if(s.bottom<=y||s.top<=finish||rest<2&&s.top<bottom||
+         focus&&focus!==document.body&&s.el.contains(focus)){apply(s,1);continue;}
+      if(s.top>bottom+vh*.5){apply(s,1);continue;}
+      if(s.top>=start){apply(s,0);continue;}
+      apply(s,ease(clamp((start-s.top)/span)));
+    }
   }
-  function refresh(){if(!frame)frame=requestAnimationFrame(paint);}
-  paint();
-  window.addEventListener('scroll',refresh,{passive:true});
+  function queue(){if(!frame)frame=requestAnimationFrame(paint);}
+  function refresh(){needsLayout=true;queue();}
+  // SMIL decorations are independent of CSS animation-play-state.
+  const animatedSvgs=[...document.querySelectorAll('svg')].filter(svg=>
+    !svg.ownerSVGElement&&typeof svg.pauseAnimations==='function'&&
+    svg.querySelector('[repeatCount="indefinite"]'));
+  const decorative=new Map(animatedSvgs.map(svg=>[svg,true]));
+  function tuneSvg(svg){
+    try{
+      if(scrolling||!decorative.get(svg)||document.hidden||reduce.matches){
+        if(!svg.animationsPaused())svg.pauseAnimations();
+      }else if(svg.animationsPaused())svg.unpauseAnimations();
+    }catch(_){}
+  }
+  function tuneDecorations(){for(const svg of animatedSvgs)tuneSvg(svg);}
+  if(typeof IntersectionObserver!=='undefined'){
+    const io=new IntersectionObserver(entries=>{
+      for(const entry of entries){decorative.set(entry.target,entry.isIntersecting);tuneSvg(entry.target);}
+    },{rootMargin:'100px'});
+    for(const svg of animatedSvgs)io.observe(svg);
+  }
+  document.addEventListener('visibilitychange',tuneDecorations);
+  function onScroll(){
+    // Giữ scroll thực do trình duyệt điều khiển, không chặn wheel/touch hay gọi scrollTo.
+    if(!scrolling){scrolling=true;root.classList.add('ht-reading-motion');tuneDecorations();}
+    clearTimeout(idleTimer);
+    idleTimer=setTimeout(()=>{scrolling=false;root.classList.remove('ht-reading-motion');tuneDecorations();},220);
+    queue();
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',refresh,{passive:true});
   window.addEventListener('pageshow',refresh);
   window.addEventListener('load',refresh,{once:true});
-  if(window.visualViewport){
-    window.visualViewport.addEventListener('resize',refresh,{passive:true});
-    window.visualViewport.addEventListener('scroll',refresh,{passive:true});
-  }
   if(document.fonts?.ready)document.fonts.ready.then(refresh);
-  if(typeof ResizeObserver!=='undefined'){
-    const watch=new ResizeObserver(refresh);
-    const main=document.getElementById('bcnMain');if(main)watch.observe(main);
-    states.forEach(s=>watch.observe(s.el));
+  if(typeof ResizeObserver!=='undefined'&&main){
+    const ro=new ResizeObserver(refresh);ro.observe(main);
+    for(const section of main.children)if(section.matches('section,header,footer'))ro.observe(section);
   }
-  document.addEventListener('focusin',refresh);
-  document.addEventListener('focusout',refresh);
-  if(media.addEventListener)media.addEventListener('change',refresh);
-  else if(media.addListener)media.addListener(refresh);
+  document.addEventListener('focusin',queue);document.addEventListener('focusout',queue);
+  if(reduce.addEventListener)reduce.addEventListener('change',()=>{refresh();tuneDecorations();});
+  else if(reduce.addListener)reduce.addListener(()=>{refresh();tuneDecorations();});
+  refresh();
   return {refresh};
 })();
 
@@ -3222,23 +3315,30 @@ wish.addEventListener('submit',async e=>{
 const celebCanvas = document.getElementById('celebrationCanvas');
 const cCtx = celebCanvas.getContext('2d');
 let cw = 0, ch = 0;
+const fxReduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+let fxLastScroll=-Infinity;
+window.addEventListener('scroll',()=>{fxLastScroll=performance.now();},{passive:true});
+function fxAllowed(){return !!cCtx&&!(document.hidden || fxReduced.matches || stage === "intro");}
+function fxScrolling(){return performance.now()-fxLastScroll<220;}
 const rockets = [], particles = [], rings = [], embers = [], flashes = [];
 const palette = ['#ffcb66','#fff1be','#ffb44c','#ffdf94','#ffffff','#ffc564','#ffe9a8','#fcb36a','#fff0b8'];
 
 function resizeCelebration() {
-  const dpr = Math.min(1.25, window.devicePixelRatio || 1);
-  cw = window.innerWidth;
-  ch = window.innerHeight;
+  const dpr = Math.min(1, window.devicePixelRatio || 1);
+  const w = window.innerWidth, h = window.innerHeight;
+  if(cw===w&&ch===h)return;
+  cw = w; ch = h;
   celebCanvas.width = cw * dpr;
   celebCanvas.height = ch * dpr;
   cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   cCtx.lineCap = 'round';
 }
-window.addEventListener('resize', resizeCelebration);
+let fxResizeTimer=0;
+window.addEventListener('resize',()=>{clearTimeout(fxResizeTimer);fxResizeTimer=setTimeout(resizeCelebration,180);},{passive:true});
 resizeCelebration();
 
 // Hạt vàng lấp lánh nền (gold dust), giữ làm điểm xuyết nhẹ
-const emberCount = cw < 768 ? 18 : 30;
+const emberCount = cw < 768 ? 10 : 20;
 for (let i = 0; i < emberCount; i++) {
   embers.push({
     x: Math.random() * cw,
@@ -3252,15 +3352,16 @@ for (let i = 0; i < emberCount; i++) {
 }
 
 function explode(x, y, big) {
+  if(!fxAllowed())return;
   rings.push({ x, y, r: 4, alpha: big ? 1 : 0.8, decay: big ? 0.024 : 0.032, width: big ? 3.8 : 2.6 });
   flashes.push({ x, y, r: big ? 30 : 18, alpha: big ? 0.62 : 0.4 });
-  const count = big ? (cw < 768 ? 54 : 84) : (cw < 768 ? 28 : 46);
+  const count = big ? (cw < 768 ? 38 : 68) : (cw < 768 ? 20 : 36);
   const base = palette[(Math.random() * palette.length) | 0];
   const alt = Math.random() < 0.35 ? palette[(Math.random() * palette.length) | 0] : null;
   for (let i = 0; i < count; i++) {
     const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
     const speed = Math.random() * (big ? 7.2 : 4.8) + (big ? 2.3 : 1.4);
-    if (particles.length >= 560) particles.splice(0, Math.min(80, particles.length - 470));
+    if (particles.length >= (cw < 768 ? 150 : 320)) return;
     particles.push({
       x, y, px: x, py: y,
       vx: Math.cos(angle) * speed,
@@ -3280,14 +3381,17 @@ function explode(x, y, big) {
 function launchBurstFirework(x, y) { explode(x, y, true); }
 // Dàn pháo hoa nhiều quả băng băng trên trời, giãn nhịp cho rực rỡ
 function fireworksVolley(n, yMin = 0.16, yMax = 0.44) {
+  if(!fxAllowed())return;
+  n=Math.min(n,cw<768?4:7);
   for (let i = 0; i < n; i++) {
     const x = window.innerWidth * (0.10 + 0.80 * (n === 1 ? 0.5 : i / (n - 1)));
     const y = window.innerHeight * (yMin + Math.random() * (yMax - yMin));
-    setTimeout(() => launchBurstFirework(x, y), i * 115);
+    setTimeout(() => launchBurstFirework(x, y), i * 155);
   }
 }
 
 function launchRocket() {
+  if(!fxAllowed()||fxScrolling()||rockets.length>=3)return;
   rockets.push({
     x: cw * (0.10 + Math.random() * 0.80),
     y: ch + 10,
@@ -3301,18 +3405,19 @@ function launchRocket() {
 setInterval(() => {
   if (document.hidden || stage === "intro" || reduceMotion.matches) return;
   launchRocket();
-  if (Math.random() < 0.5) launchRocket();
+  if (cw>=768 && Math.random() < 0.4) launchRocket();
   if (Math.random() < 0.18) setTimeout(launchRocket, 220);
-}, 2300);
+}, cw<768?3300:2600);
 
-function animateCelebration() {
+function animateCelebration(dt=1) {
+  const scrolling=fxScrolling();
   cCtx.clearRect(0, 0, cw, ch);
   cCtx.globalCompositeOperation = 'lighter';
 
   // Rocket bay lên với đuổi sáng rực
   for (let i = rockets.length - 1; i >= 0; i--) {
     const r = rockets[i];
-    r.x += r.vx; r.y += r.vy; r.vy += 0.05;
+    r.x += r.vx*dt; r.y += r.vy*dt; r.vy += 0.05*dt;
     cCtx.fillStyle = '#fff6d5';
     cCtx.globalAlpha = 0.95;
     cCtx.beginPath(); cCtx.arc(r.x, r.y, 2.3, 0, Math.PI * 2); cCtx.fill();
@@ -3327,7 +3432,7 @@ function animateCelebration() {
   // Vòng lóe ngay lúc nổ
   for (let i = rings.length - 1; i >= 0; i--) {
     const g = rings[i];
-    g.r += g.width > 3 ? 3.4 : 2.6; g.alpha -= g.decay;
+    g.r += (g.width > 3 ? 3.4 : 2.6)*dt; g.alpha -= g.decay*dt;
     if (g.alpha <= 0) { rings.splice(i, 1); continue; }
     cCtx.globalAlpha = Math.max(0, g.alpha) * 0.28;
     cCtx.strokeStyle = '#fff6d5'; cCtx.lineWidth = g.width;
@@ -3338,7 +3443,7 @@ function animateCelebration() {
   // Quầng sáng chớp tại tâm vụ nổ (2 vòng tròn nhẹ, tránh tạo gradient mỗi khung)
   for (let i = flashes.length - 1; i >= 0; i--) {
     const f = flashes[i];
-    f.r += 8.5; f.alpha -= 0.055;
+    f.r += 8.5*dt; f.alpha -= 0.055*dt;
     if (f.alpha <= 0) { flashes.splice(i, 1); continue; }
     cCtx.globalAlpha = f.alpha * 0.32; cCtx.fillStyle = '#ffd682';
     cCtx.beginPath(); cCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); cCtx.fill();
@@ -3351,16 +3456,16 @@ function animateCelebration() {
   for (let i = particles.length - 1; i >= 0; i--) {
     const s = particles[i];
     s.px = s.x; s.py = s.y;
-    s.x += s.vx; s.y += s.vy;
-    s.vy += 0.042; s.vx *= 0.985; s.vy *= 0.985;
-    s.life -= s.decay;
+    s.x += s.vx*dt; s.y += s.vy*dt;
+    s.vy += 0.042*dt; const damping=Math.pow(.985,dt); s.vx *= damping; s.vy *= damping;
+    s.life -= s.decay*dt;
     if (s.life <= 0) {
-      if (s.crack && particles.length < 420) explode(s.x, s.y, false);
+      if (s.crack && !scrolling && cw>=768 && particles.length < 160) explode(s.x, s.y, false);
       particles.splice(i, 1); continue;
     }
     const depth = 0.55 + 0.65 * s.z;
     let alpha = Math.max(0, s.life) * depth;
-    if (s.twinkle) { s.tw += 0.18; alpha *= 0.72 + 0.28 * Math.sin(s.tw); }
+    if (s.twinkle) { s.tw += 0.18*dt; alpha *= 0.72 + 0.28 * Math.sin(s.tw); }
     // Fine amber light trail with a luminous tip, no outline around particles.
     cCtx.globalCompositeOperation = 'source-over';
     cCtx.globalAlpha = alpha * .48;
@@ -3370,7 +3475,7 @@ function animateCelebration() {
     cCtx.globalAlpha = alpha * .86;
     cCtx.strokeStyle = s.color; cCtx.lineWidth = Math.max(.55,s.size*.46);
     cCtx.beginPath(); cCtx.moveTo(s.x-s.vx*2.6,s.y-s.vy*2.6); cCtx.lineTo(s.x,s.y); cCtx.stroke();
-    if (s.big) {
+    if (s.big && !scrolling) {
       cCtx.globalAlpha = alpha * 0.16; cCtx.fillStyle = s.color;
       cCtx.beginPath(); cCtx.arc(s.x, s.y, s.size * 3.1 * depth, 0, Math.PI * 2); cCtx.fill();
     }
@@ -3385,9 +3490,9 @@ function animateCelebration() {
 
   // Hạt vàng lấp lánh bay lên (chỉ 1 chấm nhẹ, không vầng hào quang)
   for (const e of embers) {
-    e.y += e.vy;
-    e.x += e.vx + Math.sin(e.y * 0.02) * 0.25;
-    e.tw += 0.04;
+    e.y += e.vy*dt;
+    e.x += (e.vx + Math.sin(e.y * 0.02) * 0.25)*dt;
+    e.tw += 0.04*dt;
     if (e.y < -12) { e.y = ch + 10; e.x = Math.random() * cw; }
     const glow = e.alpha * (0.6 + 0.4 * Math.sin(e.tw));
     cCtx.globalAlpha = glow; cCtx.fillStyle = '#f7d996';
@@ -3396,24 +3501,48 @@ function animateCelebration() {
   cCtx.globalAlpha = 1;
 }
 let celebrationRunning = false;
-function startCelebrationLoop() {
-  if (!cCtx || celebrationRunning || document.hidden || reduceMotion.matches || stage === "intro") return;
-  celebrationRunning = true;
-  requestAnimationFrame(function frame() {
-    if (document.hidden || reduceMotion.matches || stage === "intro") { celebrationRunning = false; cCtx.clearRect(0,0,cw,ch); return; }
-    // Vẽ đều mỗi khung hình để hạt vàng và pháo hoa chuyển động liền mạch, không giật
-    animateCelebration();
+let fxLastFrame=0;
+function startCelebrationLoop(){
+  if(!fxAllowed()||celebrationRunning)return;
+  celebrationRunning=true;fxLastFrame=0;
+  requestAnimationFrame(function frame(now){
+    if(!fxAllowed()){
+      celebrationRunning=false;fxLastFrame=0;
+      cCtx.clearRect(0,0,cw,ch);
+      rockets.length=particles.length=rings.length=flashes.length=0;
+      return;
+    }
+    if(fxScrolling()){
+      fxLastFrame=0;
+      setTimeout(()=>requestAnimationFrame(frame),80);
+      return;
+    }
+    const interval=cw<768?40:32;
+    if(!fxLastFrame||now-fxLastFrame>=interval){
+      const dt=fxLastFrame?Math.min(3,(now-fxLastFrame)/16.667):1;
+      fxLastFrame=now;animateCelebration(dt);
+    }
     requestAnimationFrame(frame);
   });
 }
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) startCelebrationLoop();
-});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)startCelebrationLoop();});
+if(fxReduced.addEventListener)fxReduced.addEventListener('change',startCelebrationLoop);
 startCelebrationLoop();
 
 
 restoreMapReturn();
 
 </script>
+
+<script id="ht-performance-observer">
+(()=>{
+ if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(entries=>{
+  for(const e of entries)e.target.classList.toggle('perf-offscreen',!e.isIntersecting);
+ },{rootMargin:'160px 0px 160px 0px'});
+ document.querySelectorAll('main > .hero, main > section, main > footer').forEach(el=>io.observe(el));
+})();
+</script>
+
 </body>
 </html>
